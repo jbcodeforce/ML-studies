@@ -112,13 +112,13 @@ It is a mathematical technique used in macroeconomics and time series analysis t
     1. The Fit Term ($\sum (y_t - \tau_t)^2$): This penalizes the distance between the actual data $y_t$ and the trend $\tau_t$. If $\lambda = 0$, the trend would just equal the original data.
     1. The Penalty Term ($\lambda \sum [(\tau_{t+1} - \tau_t) - (\tau_t - \tau_{t-1})]^2$): This measures the acceleration (change in the growth rate) of the trend. It penalizes sharp, abrupt turns in the trendline, forcing it to remain smooth.
     
-    The Smoothing Parameter ($\lambda$):
-    
     $\lambda$ (lambda) controls how smooth the trend will be.
+    
     * A larger $\lambda$ forces the trend to be smoother and straighter (ignoring short-term swings).
     * A smaller $\lambda$ allows the trend to bend and follow the actual data more tightly.
     
     Standard conventions for $\lambda$ based on data frequency (first popularized by Hodrick and Prescott in 1997) are:
+    
     * Quarterly data: $\lambda = 1,600$ (the most common standard in macroeconomics)
     * Annual data: $\lambda = 6.25$ (or sometimes $100$)
     * Monthly data: $\lambda = 14,400$
@@ -180,14 +180,19 @@ Forecasting methods assigning exponentially decreasing weights to past observati
 
 Exponential Smoothing focuses entirely on splitting a time series into its core components: Level, Trend, and Seasonality.
 
-* [Code example: time-series/expo_smoothing.py](https://github.com/jbcodeforce/ML-studies/tree/main/code/time-series/expo_smoothing.py) to demonstrate simple exponential smoothing on oil production, 
+* [Code example: time-series/expo_smoothing.py](https://github.com/jbcodeforce/ML-studies/tree/main/code/time-series/expo_smoothing.py) to demonstrate simple exponential smoothing on oil production:
     ```python
+    from statsmodels.tsa.api import ExponentialSmoothing, SimpleExpSmoothing
+
     fit3 = SimpleExpSmoothing(oildata, initialization_method="estimated").fit()
     fcast3 = fit3.forecast(3).rename(
         r"$\alpha={}$".format(fit3.model.params["smoothing_level"])
     )
     plt.plot(fit3.fittedvalues, marker="o", color="green")
     ```
+
+    The statsmodels library automatically finds an optimized 𝛼 value
+    
 #### Sources
 
 * [Exponential Smoothing for Time Series Forecasting in Python](https://machinelearningmastery.com/exponential-smoothing-for-time-series-forecasting-in-python/)

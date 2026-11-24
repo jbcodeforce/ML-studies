@@ -7,7 +7,7 @@ type: article
 compiled: false
 ---
 
-# Mathematical foundations
+# Mathematical & Statistical foundations
 
 ## Covariance
 

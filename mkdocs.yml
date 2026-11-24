@@ -8,7 +8,7 @@ nav:
     - Guide for AI/ML: guide_for_ai.md
     - Concepts: 
       - Core concepts: concepts/index.md
-      - Math summary: concepts/maths.md
+      - Math/Stats summary: concepts/maths.md
       - Data scientist skill: concepts/skill.md
     - Architecture:
       - Solution Design: architecture/sol-design.md
@@ -90,11 +90,11 @@ theme:
       - search.highlight
       - navigation.instant
       - navigation.instant.progress
-      - navigation.tabs
+      #- navigation.tabs
       - navigation.tabs.sticky
       - navigation.tracking
       - navigation.sections
-      #- navigation.expand
+      - navigation.expand
       - navigation.top
       - navigation.footer
 extra_css: ["extra.css"]
