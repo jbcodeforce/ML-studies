@@ -1,7 +1,7 @@
-site_name: Machine Learning Studies - Jerome Boyer
+site_name: Machine Learning Studies 1.0.0 - Jerome Boyer
 repo_url: https://github.com/jbcodeforce/ML-studies
 site_url: https://jbcodeforce.github.io/ML-studies
-copyright: Copyright &copy; 2018 - 2026 Jerome Boyer
+copyright: Copyright &copy; 2017 - 2026 Jerome Boyer
 nav:
   - About:
     - Introduction: index.md
@@ -10,6 +10,7 @@ nav:
       - Core concepts: concepts/index.md
       - Math/Stats summary: concepts/maths.md
       - Data scientist skill: concepts/skill.md
+      - Research papers: blogs/paper_summaries.md
     - Architecture:
       - Solution Design: architecture/sol-design.md
     - Data management:
@@ -54,7 +55,6 @@ nav:
     - UI:
       - Gradio: techno/gradio/index.md
       - Streamlit: techno/streamlit.md
-      - TaiPy: techno/taipy/index.md
       - NiceGUI: techno/nicegui.md
     - GCP: techno/gcp/index.md
     - WatsonX: techno/watsonx.md
@@ -77,7 +77,7 @@ nav:
 theme: 
   name: material
   logo: assets/logo.drawio.png
-  favicon: assets/logo.drawio.png
+  favicon: assets/logo-blue.drawio.png
   palette:
     scheme: default
   language: en

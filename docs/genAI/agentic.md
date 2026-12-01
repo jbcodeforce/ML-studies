@@ -7,47 +7,52 @@ type: article
 compiled: false
 ---
 
+
+???+ info "Update"
+    * Updated 12/2026: Fix english. Rework use cases part
+    * Created 10/2023
+
 # Agentic AI
 
-[Agent](https://lilianweng.github.io/posts/2023-06-23-agent/) is an orchestrator pattern where the LLM decides what actions to take from the current query and context. 
+An [agent](https://lilianweng.github.io/posts/2023-06-23-agent/) is an orchestrator pattern in which the LLM decides what actions to take based on the current query and context.
 
 ## Introduction
 
-The agentic reference architecture was introduced by Lilian Weng which can be summarized in the following figure (light adaptation):
+The agentic reference architecture was introduced by Lilian Weng and can be summarized in the following figure (lightly adapted):
 
 <figure markdown=span>
 ![](./diagrams/agent-ref-arch.drawio.png)
 </figure>
 
-The **planning** phase includes techniques like Chain of Thought ("think step by step"), Tree of thoughts (explores multiple reasoning paths) or LLM+P (used external long-horizon planner).
+The **planning** phase includes techniques like Chain of Thought ("think step by step"), Tree of Thoughts (explores multiple reasoning paths), or LLM+P (uses an external long-horizon planner).
 
-**Short term memory** is the context, and limited by the LLM context window size. **Long term memory** is the vector store supporting the maximum inner product search, it is also used to self improve agents. **Entity memory** is a third type of memory to keep information of the subjects of the interactions or work to be done. Short term memory helps exchanging data between agents too. 
+**Short-term memory** is the context, limited by the LLM context window size. **Long-term memory** is the vector store supporting maximum inner product search; it is also used to help agents self-improve. **Entity memory** is a third type of memory that keeps information about the subjects of the interactions or the work to be done. Short-term memory also helps exchange data between agents.
 
-Tools are used to call external services or other LLMs. Neuro-symbolic architecture can be built with expert system modules combined with general-purpose LLM. LLM routes to the best tool.
+Tools are used to call external services or other LLMs. A neuro-symbolic architecture can be built by combining expert system modules with a general-purpose LLM. The LLM routes to the best tool.
 
-In general an agentic solution implementation may look at the classical scientific method and support iterations over the 7 phases:
+In general, an agentic solution implementation may follow the classical scientific method and support iterations over the 7 phases:
 
 <figure markdown=span>
 ![](./diagrams/7_phases_scientific.drawio.png)
 </figure>
 
-Verification is key in this process to build learning lessons, and assess if the solution is a success or not.
+Verification is key in this process to capture lessons learned and assess whether the solution is a success.
 
-I believe AI agent applications at scale will not only be triggered by users, but by systems using asynchronous events. ([Flink](https://jbcodeforce.github.io/flink-studies/)'s event capabilities in real-time distributed event processing, state management and exact-once consistency fault tolerance make it well-suited as a framework for building such system-triggered agents)
+I believe AI agent applications at scale will be triggered not only by users, but also by systems using asynchronous events. ([Flink](https://jbcodeforce.github.io/flink-studies/)'s capabilities in real-time distributed event processing, state management, and exactly-once consistency with fault tolerance make it well suited as a framework for building such system-triggered agents.)
 
 ## Agentic Frameworks
 
-There are some well established python libraries to build agentic, like Langgraph, Langchain, Pydantic AI, CrewAI, AutoGen, Lamaindex...
+There are some well-established Python libraries to build agents, like [Agno](https://www.agno.com/) (see [dedicated chapter](./agno.md)), AutoGen, LlamaIndex...
 
-End 2025, OpenAI SDK is supported by a lot of different LLM vendors, so using this lower level api works fine.
+At the end of 2025, the OpenAI SDK is supported by many different LLM vendors, so using this lower-level API works fine.
 
-After 2 years of playing with agentic implementations, I prefer a pure Python implementation to avoid blackbox library like Langchain or [the nice framework like Agno](https://www.agno.com/), (see [dedicated chapter](./agno.md))
+After 2 years of playing with agentic implementations, I prefer a pure Python implementation to avoid black-box libraries like LangChain.
 
-Also Agent results quality is only linked to LLM for 20-30%, the remainig 80% is due to the quality of the [scaffolding](https://youtu.be/Le0DLrn7ta0?t=517). So prefer to have code to implement the deterministic results of a problem. 
+Also, agent result quality depends on the LLM for only 20-30%; the remaining 80% is due to the quality of the [scaffolding](https://youtu.be/Le0DLrn7ta0?t=517). So prefer code to implement the deterministic parts of a problem.
 
-Agentic components and systems (tools, prompts, context, instructions) are more important than the AI model to use. Start by using code to solve lower level problem, and integrate later as tool for model. When using prompts, adop a consistent, templatize approach. 
+Agentic components and systems (tools, prompts, context, instructions) are as important as the AI model used. Start by using code to solve lower-level problems, and integrate it later as a tool for the model. When using prompts, adopt a consistent, templatized approach.
 
-An efficient software development process is to define project specifications, write tests, do the code with the AI assistant and validate. Validation can be done using LLM as judge, with prompt variations.
+An efficient software development process is to define project specifications, write tests, write the code with the AI assistant, and validate. Validation can be done using an LLM as a judge, with prompt variations.
 
 ```mermaid
 flowchart LR
@@ -56,30 +61,31 @@ flowchart LR
     B --> V[Validate]
 ```
 
-Make tools composable. Use CLI, text interface. Each MCP server is a single capability. Each prompt solves one problem.
+Make tools composable. Use a CLI or text interface. Each tool or MCP server provides a single capability. Each prompt solves one problem. 
 
-The approach is to create the goal for the agent, try to code it as function, and may be as cli. 
-Design agentic solution with production in mind: be sure to have logs, version management, release management, automated deployment, monitoring and documentation.
+Talking about MCP servers, avoid over using them. Local CLIs are preferable.
+
+The approach is to define the goal for the agent, try to code it as a function, and maybe as a CLI. 
+
+Design agentic solutions with production in mind: make sure to have logging, version management, release management, automated deployment, monitoring, and documentation.
 
 
 ### Event-driven AI Agent
 
 [Apache Flink Agent](https://nightlies.apache.org/flink/flink-agents-docs-latest/docs/get-started/overview/) is an open-source framework for building event-driven streaming agents.
 
-There will be multiple patterns supported by Flink. 
+There will be multiple patterns supported by Flink.
 
-1. Workflow streaming agents: a directed workflow of modular steps, called actions, connected by events.To orchestrate complex, multi-stage tasks in a transparent, extensible. This is an implementation of the [SAGA choreography pattern](https://jbcodeforce.github.io/eda-studies/patterns/saga/#services-choreography). [See the Apache Flink Agent git repo](https://github.com/apache/flink-agents.git) and python [example of workflow](https://github.com/apache/flink-agents/blob/main/python/flink_agents/examples/quickstart/workflow_single_agent_example.py)
-1. ReAct: to combine reasoning and action, where the user's prompt specify the goal, then agent, with tools and LLM, decide how to achieve the goal. A [steaming ReAct agent example in python](https://github.com/apache/flink-agents/blob/main/python/flink_agents/examples/quickstart/react_agent_example.py) demonstrates how to do this with Flink Agents. [See my own implementation with Kafka and OSS Flink](https://github.com/jbcodeforce/flink-studies/tree/main/e2e-demos/agentic-demo)
+1. Workflow streaming agents: a directed workflow of modular steps, called actions, connected by events, to orchestrate complex, multi-stage tasks in a transparent and extensible way. This is an implementation of the [SAGA choreography pattern](https://jbcodeforce.github.io/eda-studies/patterns/saga/#services-choreography). [See the Apache Flink Agents git repo](https://github.com/apache/flink-agents.git) and the Python [workflow example](https://github.com/apache/flink-agents/blob/main/python/flink_agents/examples/quickstart/workflow_single_agent_example.py).
+1. ReAct: combines reasoning and action, where the user's prompt specifies the goal, then the agent, with tools and an LLM, decides how to achieve it. A [streaming ReAct agent example in Python](https://github.com/apache/flink-agents/blob/main/python/flink_agents/examples/quickstart/react_agent_example.py) demonstrates how to do this with Flink Agents. [See my own implementation with Kafka and OSS Flink](https://github.com/jbcodeforce/flink-studies/tree/main/e2e-demos/agentic-demo).
 
 ### Small Specialist Agents
 
-Small Specialist Agents (SSAs) is an agentic approach to perform planning and reasoning to enhance AI capabilities for complex problem using domain-specific knowledge. It may implement the OODA loop: Observe, Orient, Decide, and Act, with Hierarchical Task Planning to cut bigger tasks in smaller ones. Planning can use up to date data to define future actions. Agentic AI can respond swiftly and effectively to changing environments. SSAs predict maintenance needs, adjust operational parameters to prevent downtime, and ensure that energy production meets demand without excess waste. In healthcare, SSAs may analyzing genetic data, medical histories, and real-time responses to various treatments.
+Small Specialist Agents (SSAs) are an agentic approach that performs planning and reasoning to enhance AI capabilities for complex problems using domain-specific knowledge. It may implement the OODA loop (Observe, Orient, Decide, Act), with Hierarchical Task Planning to break bigger tasks into smaller ones. Planning can use up-to-date data to define future actions, so agentic AI can respond swiftly and effectively to changing environments. SSAs can predict maintenance needs, adjust operational parameters to prevent downtime, and ensure that energy production meets demand without excess waste. In healthcare, SSAs may analyze genetic data, medical histories, and real-time responses to various treatments.
 
 [See OpenSSA project](https://github.com/aitomatic/openssa)
 
 ## Use cases
-
-### CrewAI Examples
 
 * **Article Writing Pipeline**: Agents to plan, write, and review articles. See [research-agent.py](https://github.com/jbcodeforce/ML-studies/blob/main/techno/crew-ai/research-agent.py).
 * **Support Representative**: Two agents collaborate with QA to address customer inquiries. Uses memory and web scraping. See [support_crew.py](https://github.com/jbcodeforce/ML-studies/tree/main/techno/crew-ai/support_crew.py).
@@ -104,46 +110,47 @@ Small Specialist Agents (SSAs) is an agentic approach to perform planning and re
 
 * **Resume Tuning**: Multi-agent pipeline for tailoring resumes to job postings. See [resume_tuning demo](https://github.com/jbcodeforce/ML-studies/tree/main/e2e-demos/resume_tuning).
 * **Streaming Demo**: Real-time streaming with human-in-the-loop. See [streaming-demo](https://github.com/jbcodeforce/ML-studies/tree/main/e2e-demos/streaming-demo).
-* [My AI Assistant](https://github.com/jbcodeforce/MyAIAssistant) An intelligent personal productivity and knowledge management tool that integrates task management with a semantic knowledge base using LLM, GraphRAG.
-* [km-agent](https://github.com/jbcodeforce/km-agent): multiple agno agents working on build wiki-llm and perform deep researches.
+* [My AI Assistant](https://github.com/jbcodeforce/MyAIAssistant): an intelligent personal productivity and knowledge management tool that integrates task management with a semantic knowledge base using LLMs and GraphRAG.
+* [km-agent](https://github.com/jbcodeforce/km-agent): multiple Agno agents that build an LLM wiki and perform deep research.
+* [Streamhouse ontology with agents]()
 
 ## Challenges
 
-The current adoption of Agents since mid 2023 has highlighted the following challenges:
+The adoption of agents since mid-2023 has highlighted the following challenges:
 
-* Existing demonstrations of agent in action are for very specific use cases and are giving too much freedom to Agents without enough controls.
-* The cost of running open-loop agent is high.
-* Pure LLM plannification, reason and act is not optimized and the path to reach a response may be long. Tasks may be defined more than once.
-* Get good results for reasoning is achieved on the last (mid 2024), most expensive, LLM.
-* New model released recently demonstrates that existing agent workflow implementations become unstable. 
-* This is not ready for production usages as responses can reach a hole in the workflow or continuous iterations (reaching a max number of iterations)
-* Big prompt for agent with a lot of tools (Multi-Action-Agent) deliver poor results in tool selection. 
-* Even with larger context window, they are still issue with the "in-the-middle" problem, where context instructions in the middle of the system prompt is ignored  by the LLM during generation.
-* Even same LLMs used in the agent are loosing their efficiency over time. 
+* Existing demonstrations of agents in action are for very specific use cases and give too much freedom to agents without enough control.
+* The cost of running an open-loop agent is high.
+* Pure LLM planning, reasoning, and acting is not optimized, and the path to a response may be long. Tasks may be defined more than once.
+* Good reasoning results are achieved only with the latest (as of mid-2024) and most expensive LLMs.
+* Newly released models show that existing agent workflow implementations can become unstable.
+* This is not ready for production use, as responses can hit a dead end in the workflow or loop continuously (until reaching the maximum number of iterations).
+* A big prompt for an agent with many tools (Multi-Action Agent) delivers poor results in tool selection.
+* Even with larger context windows, there is still the "lost-in-the-middle" problem, where instructions in the middle of the system prompt are ignored by the LLM during generation.
+* Even the same LLMs used in the agent lose efficiency over time.
 
 Developers need to address the level of freedom given to the LLMs.
 
 | Type | Decide output | Decide steps to take | Determine step sequences |
 | --- | --- | --- | --- |
 | Code| Code | Code | Code |
-| LLM Call | On step of LLM | Code | Code |
+| LLM Call | One step of LLM | Code | Code |
 | Chain | Multiple calls to LLM | Code | Code |
 | Router | LLM | LLM without cycle | Code |
 | State Machine | LLM | LLM with cycle | Code |
 | Agent (Autonomous) | LLM | LLM | LLM |
 
-Multiple agents, with more dedicated prompt, smaller list of tools, event Single Action Agent, and orchestration seems to be a viable solution for agentic solutions. This new approach adds complexity in designing, implementing and then tuning the solution, but authorizes the usage of smaller LLM, local code / MCP server and specific prompts. Current research looks after integrating agent with reinforcement learning as tools to do trial and error learning.
+Multiple agents, with more dedicated prompts, smaller lists of tools, even Single Action Agents, and orchestration seem to be a viable approach for agentic solutions. This approach adds complexity in designing, implementing, and tuning the solution, but allows the use of smaller LLMs, local code / MCP servers, and specific prompts. Current research looks at integrating agents with reinforcement learning as tools for trial-and-error learning.
 
 
 ## Guidelines
 
-Agents perform better if we define a role to play, instruct them with a specific prompt to help them to focus on a goal, add tools to access external systems, combine them with other agents to cooperate and chain content between agents. 
+Agents perform better if we define a role to play, give them a specific prompt to help them focus on a goal, add tools to access external systems, and combine them with other agents to cooperate and chain content between agents.
 
-Focus is becoming important as the context windows are becoming larger. With too many information LLM can lose the important points and goals. Try to think about multiple agents to split the work and generate better results together.
+Focus is becoming more important as context windows become larger. With too much information, the LLM can lose the important points and goals. Think about using multiple agents to split the work and generate better results together.
 
-Too much tools adds confusion for the agents, as they have hard time to select tool, or distinguish what is a tool, a context or an history. Be sure to give them tools for what they need to do. 
+Too many tools add confusion for agents, as they have a hard time selecting a tool or distinguishing what is a tool, context, or history. Be sure to give them only the tools they need.
 
-For task definition, think about process, actors and tasks. Have a clear definition for each task, with expectation and context. Task may use tools, should be able to run asynchronously, output in different format like json, xml, ...
+For task definition, think about process, actors, and tasks. Have a clear definition for each task, with expectations and context. A task may use tools, should be able to run asynchronously, and can output in different formats like JSON, XML, etc.
 
 ## Memory Management
 
@@ -205,7 +212,7 @@ Entity memory tracks information about specific subjects (people, organizations,
 - Organization details
 - Location references
 
-This enables agents to maintain coherent understanding of entities across the conversation without re-extracting information.
+This enables agents to maintain a coherent understanding of entities across the conversation without re-extracting information.
 
 ## Streaming and Real-Time
 
@@ -281,7 +288,7 @@ Implementation involves two prompts:
         return output
     ```
 
-See the [multi_chains.py](https://github.com/jbcodeforce/ML-studies/tree/main/code/LLM/langchain/openai/multi_chains.py) example that demonstrates chaining with sequential improvement.
+See the [multi_chains.py](https://github.com/jbcodeforce/ML-studies/tree/main/code/LLM/langchain/openai/multi_chains.py) example, which demonstrates chaining with sequential improvement.
 
 ### The Router Pattern
 
@@ -369,53 +376,53 @@ See [financial_analysis.py](https://github.com/jbcodeforce/ML-studies/tree/main/
 
 ### Wiki LLM pattern
 
-For years, the "gold standard" for Large Language Models (LLMs) has been a simple equation: feed them as much high-quality text as possible, specifically, the human-curated treasure trove of Wikipedia and hope they learn the truth. 
+For years, the "gold standard" for Large Language Models (LLMs) has been a simple equation: feed them as much high-quality text as possible, specifically the human-curated treasure trove of Wikipedia, and hope they learn the truth.
 
-RAG is essentially a digital librarian: you ask a question, the system searches a database, finds a relevant paragraph, and reads it back to you. It’s useful, but it’s passive. It doesn't "understand" the connections between documents; it just finds matches.
+RAG is essentially a digital librarian: you ask a question, the system searches a database, finds a relevant paragraph, and reads it back to you. It's useful, but it's passive. It doesn't "understand" the connections between documents; it just finds matches.
 
-"Wiki LLM" from Andrej Karpathy, defines the concep of using the LLM to act as an active librarian. In this pattern, the LLM maintains a structured, evolving "Idea File" or "Knowledge Graph." As it ingests new information, it doesn't just store it, but cross-references it, updates existing entries, and corrects contradictions. This is what researchers call **"Compiled Knowledge."
+"Wiki LLM", from Andrej Karpathy, defines the concept of using the LLM as an active librarian. In this pattern, the LLM maintains a structured, evolving "Idea File" or "Knowledge Graph." As it ingests new information, it doesn't just store it, but cross-references it, updates existing entries, and corrects contradictions. This is what researchers call **"Compiled Knowledge"**.
 
-The Wiki Pattern is designed for deep research. It allows an AI agent to build a synthetic brain that grows more intelligent and interconnected the more data it ingunes. 
+The Wiki pattern is designed for deep research. It allows an AI agent to build a synthetic brain that grows more intelligent and interconnected the more data it ingests.
 
-[See demonstration with Agno agent](https://github.com/jbcodeforce/ML-studies/tree/main/code/agents/agno/llm-wiki) and [km-agent](https://github.com/jbcodeforce/km-agent)
+[See demonstration with Agno agent](https://github.com/jbcodeforce/ML-studies/tree/main/code/agents/agno/llm-wiki) and [km-agent](https://github.com/jbcodeforce/km-agent).
 
 ## Technologies
 
 ### Agent maturity model
 
-* **Assisted**: leveraging a single session of Agent as a peer, every edit gets read
-* **Parallel**: engineer runs multiple session in parallel, and play the role of orchestrator. The limit is the human being able to address next steps and review work done.
-* **Supervised autonomy:** Agent is the orchestrator of multiple sub-agents. Human is instructing these orchestrators about how we need to behave
-* **AI-native**: 1000+ agents running in parallel every day, driven by intent, and triggered by human activities
+* **Assisted**: leveraging a single agent session as a peer; every edit gets reviewed.
+* **Parallel**: the engineer runs multiple sessions in parallel and plays the role of orchestrator. The limit is the human's ability to decide on next steps and review the work done.
+* **Supervised autonomy**: the agent is the orchestrator of multiple sub-agents. The human instructs these orchestrators on how they need to behave.
+* **AI-native**: 1000+ agents running in parallel every day, driven by intent and triggered by human activities.
 
 ### Claude Code
 
-[Anthropic’s agentic coding tool](https://code.claude.com/docs/en/overview) as a specific, very efficient, agentic solution for software development. It runs in terminal.
+[Anthropic's agentic coding tool](https://code.claude.com/docs/en/overview) is a specific, very efficient, agentic solution for software development. It runs in the terminal.
 
 #### How to write good CLAUDE.md or AGENTS.md
 
-* Be consice. 
+* Be concise.
 
 ### Cursor and AI IDEs
 
-[Cursor AI](https://cursor.com/features) is a amazing IDE with agents capability to develop software. I use it on daily basis. 
+[Cursor AI](https://cursor.com/features) is an amazing IDE with agent capabilities to develop software. I use it on a daily basis.
 
-To setup Cursor to use local llm:
+To set up Cursor to use a local LLM:
 
-* Extends the context window of the model downloaded by creating a Modelfile
+* Extend the context window of the downloaded model by creating a Modelfile
     ```
     FROM gemma4:26b
     PARAMETER num_ctx 65536
     # other values: 262544,  131272, 32768
     ```
 * `ollama create gemma4-coding:latest -f Modelfile`
-* start ollama or oLMX
-* Go to grok.com to get a authokent and a url
-* Cursor > Settings > Cursor Settings > Models, scroll down to find a link to create custom model. 
-* Enter the model name: qwen36-agent:latest, and in the API Key section, select openAI api, set a random key and specify the URL to be ollama: `http://address-of-grock/v1` 
+* Start Ollama or oMLX.
+* Go to grok.com to get an auth token and a URL.
+* Go to Cursor > Settings > Cursor Settings > Models, and scroll down to find a link to create a custom model.
+* Enter the model name `qwen36-agent:latest`, and in the API Key section, select the OpenAI API, set a random key, and specify the Ollama URL: `http://address-of-grock/v1`
 
-???- question "how to use claude skill with cursor"
-    Agent skills require a SKILL.md file (which contains metadata and instructions) and live in a dedicated skills folder. To make a Claude skill available in your Cursor environment, place or symlink the skill directory into your repository's .cursor/skills/ folder.
+???- question "How to use a Claude skill with Cursor?"
+    Agent skills require a SKILL.md file (which contains metadata and instructions) and live in a dedicated skills folder. To make a Claude skill available in your Cursor environment, place or symlink the skill directory into your repository's `.cursor/skills/` folder.
     
     ```sh
     # Copy a Claude Code skill to your local Cursor workspace
@@ -424,7 +431,7 @@ To setup Cursor to use local llm:
     ln -s ~/.claude/skills/your-skill-name .cursor/skills/your-skill-name
     ```
 
-    Once in Cursor, you can manually invoke the skill in your chat panel by typing the forward slash /. When the command palette pops up, you will see your available skills and commands to trigger them
+    Once in Cursor, you can manually invoke the skill in your chat panel by typing a forward slash (`/`). When the command palette pops up, you will see your available skills and commands to trigger them.
 
 ### [IBM's Bob IDE](https://www.ibm.com/products/bob)
 
@@ -432,13 +439,13 @@ To setup Cursor to use local llm:
 
 ### [Agno](https://www.agno.com/)
 
-Seems to be one of the best SDK for developing agents. [See my code with ollama as local server](https://github.com/jbcodeforce/ML-studies/tree/main/code/agents/agno). See [dedicated chapter](./agno.md)
+Agno seems to be one of the best SDKs for developing agents. [See my code with oMLX as a local server](https://github.com/jbcodeforce/ML-studies/tree/main/code/agents/agno) and [the dedicated chapter](./agno.md).
 
 ### [Pi.dev](https://pi.dev/)
 
-Pi is is a minimalist terminal AI agent harness which exposes what it is doing so users can improve prompts and tool executions. By default, it provides an agent with four simple tools—read, write, edit, and bash—allowing you to layer on extensions, skills, and model controls to fit your exact workflow.
+Pi is a minimalist terminal AI agent harness that exposes what it is doing so users can improve prompts and tool executions. By default, it provides an agent with four simple tools (read, write, edit, and bash), allowing you to layer on extensions, skills, and model controls to fit your exact workflow.
 
-You can configure the Pi Coding Agent to use a local LLM with an OpenAI-compatible API by defining the local endpoint in your ~/.pi/agent/models.json configuration.
+You can configure the Pi Coding Agent to use a local LLM with an OpenAI-compatible API by defining the local endpoint in your `~/.pi/agent/models.json` configuration.
 
 ```yaml
   "providers": {
@@ -465,36 +472,36 @@ You can configure the Pi Coding Agent to use a local LLM with an OpenAI-compatib
         ```
 
 
-* Pi relies heavily on structured context files to prevent prompt drift and save tokens. Pi walks up directory paths and concatenates all found AGENTS.md files at startup:
-    *  `~/.pi/agent/AGENTS.md`: Global preferences
-    * `./AGENTS.md`s: Project-specific rules
-* Place a SYSTEM.md file (System Prompt Tuning) in your directory to append or replace Pi's base prompt directly when you need specialized persona framing
-* Skills can be added under .pi/skills. As an example it has a agno-agent-builder skill added. Start pi harness with the path of the skills:
+* Pi relies heavily on structured context files to prevent prompt drift and save tokens. Pi walks up directory paths and concatenates all AGENTS.md files found at startup:
+    * `~/.pi/agent/AGENTS.md`: global preferences
+    * `./AGENTS.md`: project-specific rules
+* Place a SYSTEM.md file (system prompt tuning) in your directory to append to or replace Pi's base prompt when you need specialized persona framing.
+* Skills can be added under `.pi/skills`. As an example, an agno-agent-builder skill has been added. Start the Pi harness with the path of the skill:
 
 ```sh
 # In Pi settings or TUI
 pi --skill .pi/skills/agno-agent-builder
 # Non-interactive single-turn stdout output ideal for piping into Unix chains
 pi -p "query"
-# Emits structured streaming JSON events for external tool consumer
+# Emits structured streaming JSON events for external tool consumers
 pi -p "query" --mode json
 ```
 
-Then within a session:
+Then, within a session:
+
 ```sh
 /skill:agno-agent-builder 
 ```
 
 * Pi treats session history as a branching tree rather than a linear stack. Use `/tree` to visualize conversational decision branches. Branch off experiments using `/fork` or `/clone` without polluting or losing context from alternative solutions.
-* Pi automatically compacts older context
-* Extension are install with `pi install npm: `. A common extension: `pi-web-access`: Adds live web searching and scraping capabilities.
-
+* Pi automatically compacts older context.
+* Extensions are installed with `pi install npm: `. A common extension is `pi-web-access`, which adds live web searching and scraping capabilities.
 
 | Shortcut / Command | Action|
 | ---- | ---- |
 | @filename | Fuzzy-find local files to attach directly to the prompt.|
-| ! command. | Execute shell command directly in-line and send stdout to the agent. |
-| !! command | Execute shell command locally without feeding output to model context. |
+| ! command | Execute a shell command directly in-line and send stdout to the agent. |
+| !! command | Execute a shell command locally without feeding the output to the model context. |
 | Ctrl + L / /model | Open the interactive model picker to switch providers mid-session. |
 | Ctrl + P | Instantly cycle through your scoped default models. |
 | Shift + Tab | Cycle reasoning/thinking budgets (off, low, medium, high, max). |
@@ -502,38 +509,41 @@ Then within a session:
 
 ### oMLX server
 
-[oMLX](https://github.com/jundot/omlx) optimizes local inference on Apple Silicon Macs. oMLX leverages native macOS architectures, continuous batching, and a two-tier KV cache (RAM/SSD) to drastically reduce Time-To-First-Token. Use hot cache to improve other agent requests. For performance measure it is important to consider both the
+[oMLX](https://github.com/jundot/omlx) optimizes local inference on Apple Silicon Macs. oMLX leverages native macOS architectures, continuous batching, and a two-tier KV cache (RAM/SSD) to drastically reduce time-to-first-token. Use the hot cache to speed up other agent requests. It is under continuous, heavy development, with new model support and performance improvements.
 
-* Prefill takes time (94% time)
-* Decode phase
+For performance measurement, it is important to consider both phases:
 
-Also dense model means the model is readding all the network. MoE will active less parameters. In future AI we need to run multiple small models
+* Prefill takes time (94% of the time).
+* Decode phase.
 
+Also, a dense model reads the whole network, while an MoE model activates fewer parameters. In future AI systems, we will need to run multiple small models.
 
-Some tips:
+**Some tips:**
 
-* Keep 4-5 GB of memory for the MAC OS- 9GB model work wells. 27GB starts to reach OOM very often
-* use `omlx-cli launch pi --model ... --api-key ...`
-* run oMLX off a high-speed external NVMe enclosure over Thunderbolt 4/5 if you run heavy multi-turn sessions daily
+* Keep 4-5 GB of memory for macOS. A 9 GB model works well; a 27 GB model often runs out of memory (OOM).
+* Use `omlx-cli launch pi --model ... --api-key ...`.
+* Run oMLX off a high-speed external NVMe enclosure over Thunderbolt 4/5 if you run heavy multi-turn sessions daily.
 * Use 4-bit or 8-bit MLX models from Hugging Face (mlx-community).
-* oMLX will dynamically unload inactive layers when switching tasks.
-* For running dense high-parameter models, oMLX supports pipeline parallelism over Thunderbolt links between two or more Macs. The Mac running the active coordinator dashboard acts as rank zero, holding the later transformer layers, while peer Macs load the earlier layers and keep their portions of the KV cache locally.  Splitting a model (like a 27B parameter LLM) across two networked machines via a direct cable scales up usable generation speeds compared to running constrained on a single idle device. [See this note](https://github.com/jundot/omlx/blob/main/docs/distributed-cluster.md)
-* oMLX with a lightweight tunnel (like Pinggy or Cloudflare Tunnels) to access your local Mac's GPU from a mobile device or remote laptop. [See this article](https://medium.com/@bishakhghosh0/omlx-a-high-performance-local-llm-server-for-apple-silicon-with-global-access-via-pinggy-2151f3e8821d)
+* oMLX dynamically unloads inactive layers when switching tasks.
+* For running dense, high-parameter models, oMLX supports pipeline parallelism over Thunderbolt links between two or more Macs. The Mac running the active coordinator dashboard acts as rank zero and holds the later transformer layers, while peer Macs load the earlier layers and keep their portions of the KV cache locally. Splitting a model (like a 27B-parameter LLM) across two networked machines via a direct cable increases usable generation speed compared to running it constrained on a single machine. [See this note](https://github.com/jundot/omlx/blob/main/docs/distributed-cluster.md).
+* Use oMLX with a lightweight tunnel (like Pinggy or Cloudflare Tunnels) to access your local Mac's GPU from a mobile device or remote laptop. [See this article](https://medium.com/@bishakhghosh0/omlx-a-high-performance-local-llm-server-for-apple-silicon-with-global-access-via-pinggy-2151f3e8821d).
 
-???- info "Setting private thunderbolt bridge"
-    * Go in system > network, specify manual IP address. On both Mac.  Like 169.254.100.71 and 169.254.100.70
-    * In each oMLX go to Settings > Adcance > Enable Distributed - restart both oMLX - accept discovering device on network.
-    * Now a cluster tab should be present. The mac on the private network should be visible
-    * Pair on the main host to the remote mac. On the second mac click on "Shoiw code instead"  -> it fails with: "The previous join is cancelled on this Mac, but the other Mac has not confirmed cleanup yet. Retry when it is reachable." 
+???- info "Setting up a private Thunderbolt bridge"
+    * Go to System > Network and specify a manual IP address on both Macs, like 169.254.100.71 and 169.254.100.70.
+    * In each oMLX, go to Settings > Advanced > Enable Distributed, restart both oMLX instances, and accept discovering devices on the network.
+    * A cluster tab should now be present. The Mac on the private network should be visible.
+    * Pair the main host to the remote Mac. On the second Mac, click "Show code instead". It fails with: "The previous join is cancelled on this Mac, but the other Mac has not confirmed cleanup yet. Retry when it is reachable."
 
 ### [LangChain Agent module](https://python.langchain.com/v0.1/docs/modules/agents/)
 
-SDK was interesting in 2024. But to abstract and some unnecessary constructs.
-In Agents, a language model is used as a reasoning engine to determine which actions to take and in which order. 
+The SDK was interesting in 2024, but it was too abstract, with unnecessary constructs.
+In agents, a language model is used as a reasoning engine to determine which actions to take and in which order.
+
+In 2026, I am removing LangChain content from this repo.
 
 [LangChain agents package API doc.](https://api.python.langchain.com/en/latest/_modules/langchain_core/agents.html)
 
-### LangGraph
+#### LangGraph
 
 [LangGraph](../coding/langgraph.md) is a library for building stateful, multi-actor applications with cycles. It supports the Router, State Machine, and Chain patterns effectively.
 
@@ -557,11 +567,9 @@ workflow.add_edge("tools", "agent")
 app = workflow.compile(checkpointer=MemorySaver())
 ```
 
-See the [LangGraph documentation](../coding/langgraph.md) for detailed examples and the [langgraph examples folder](https://github.com/jbcodeforce/ML-studies/tree/main/code/LLM/langchain/langgraph).
-
 ### OpenAI SDK
 
-The OpenAI SDK has become a de-facto standard for tool calling, supported by multiple LLM vendors (Anthropic, Mistral, Groq, etc.). Using this lower-level API provides more control and avoids framework lock-in.
+The OpenAI SDK has become a de facto standard for tool calling, supported by multiple LLM vendors (Anthropic, Mistral, Groq, etc.). Using this lower-level API provides more control and avoids framework lock-in.
 
 ```python
 from openai import OpenAI
@@ -609,15 +617,15 @@ MCP is becoming important for building portable agent tools that work across dif
 
 ### CrewAI
 
-[crewAI](https://www.crewai.com/) is a framework to develop application using multiple-agent. It uses the concepts of Agent, Task and Crew to organize the work between agents. The concepts are common to any Agentic AI solutions.
+[crewAI](https://www.crewai.com/) is a framework to develop applications using multiple agents. It uses the concepts of Agent, Task, and Crew to organize the work between agents. These concepts are common to any agentic AI solution.
 
 ```python
 from crewai import Agent, Task, Crew
 ```
 
-Agent needs the following 6 elements:
+An agent needs the following 6 elements:
 
-1. Role Playing: Agents perform better when doing role playing. It is mapped to the first statement in a prompt, and it is a common practice in prompt engineering.
+1. Role playing: agents perform better when role playing. It is mapped to the first statement in a prompt, and it is a common practice in prompt engineering.
 
     ```python
     writer = Agent(
@@ -625,43 +633,42 @@ Agent needs the following 6 elements:
                 goal="Write insightful and factually accurate "
     ```
 
-1. Focus on goals and expectations to better prompt the agent: "give me an analysis of xxxx stock". Too much stuff in the context window is confusing the model, and may hallucinate. May be splitting into multiple agents is a better solution instead of using a single prompt.
+1. Focus on goals and expectations to better prompt the agent: "give me an analysis of xxxx stock". Too much content in the context window confuses the model and may cause hallucinations. Splitting the work across multiple agents may be a better solution than using a single prompt.
+1. Tools are used to call external systems and are well described, so the model can build parameters for the function and assess when to call it. Too many tools also add to the confusion, and small models have a hard time selecting tools. So consider having multiple agents, each with only the tools they need to do their task.
+1. Cooperation has proved to deliver better results than a single big model. Models can take feedback from each other and delegate tasks.
+1. Guardrails help prevent models from looping over tool usage and hallucinating, and help deliver consistent results. Models work on fuzzy input and generate fuzzy output, so it is important to set guardrails to control outcomes or runtime execution.
+1. Memory is important to keep better context, understand what was done so far, and apply this knowledge to future execution. Short-term memory is used during the crew's execution of a task. It is shared between agents even before task completion. Long-term memory is used after task execution and can be used in any future task. LTM is stored in a DB. Agents can learn from previous executions, which should lead them to self-improve. The last type of memory is entity memory (person, organization, location). It is also short-term and keeps information about the entities extracted by NLP.
 
-1. Tool is used to call external system, and is well described so the model can build parameters for the function and be able to assess when to call the function. Now too many tools will also add to the confusion. Small model will have hard time to select tools. So think to have multiple-agent with only the tools they need to do their task.
-1. Cooperation has proved to deliver better results than unique big model. Model can take feedbacks from each others, they can delegate tasks.
-1. Guardrails are helping to avoid models to loop over tool usages, creating hallucinations, and deliver consistent results. Models work on fuzzy input, generate fuzzy output, so it is important to be able to set guardrails to control outcomes or runtime execution.
-1. Memory is important to keep better context, understand what was done so far, apply this knowledge for future execution. Short term memory is used during the crew execution of a task. It is shared between agents even before task completion. Long term memory is used after task execution, and can be used in any future tasks. LTM is stored in a DB. Agent can learn from previous executions. This should lead agent to self-improve. The last type of memory is the entity memory (person, organization, location). It is also a short term, and keep information of the entity extracted from NLP.
+CrewAI has tools to scrape websites, search the internet ([Serper](https://serper.dev/)), load customer data, tap into previous conversations, load data from a CRM, check existing bug reports, check existing feature requests, check ongoing tickets, etc.
 
-CrewAI has tools to scrape website, search internet ([Serper](https://serper.dev/)), load customer data, tap into previous conversations, load data from a CRM, checking existing bug reports, checking existing feature requests, checking ongoing tickets...
-
-See code examples in [the techno/crew-ai folder](https://github.com/jbcodeforce/ML-studies/tree/main/techno/crew-ai)
+See code examples in [the techno/crew-ai folder](https://github.com/jbcodeforce/ML-studies/tree/main/techno/crew-ai).
 
 #### Some guidelines
 
-* Adapt the task and agent granularity
-* Task can be executed in different ways, parallel, sequential,... so test and iterate
-* With agent delegation parameter, the agent can delegate its work to another agent which is better suited to do a particular task.
-* Try to add a QA agent to control and review task results
-* Tools can be defined at the agent level so it will apply to any task, or at the task level so the tool is only applied at this task. Task tool overrides agent tools.
-* Tools need to be versatile, fault tolerant, and implement caching. Versatile to be able to get the fuzzy input well interpreted by the model and call the relevant tools and by extracting structured input parameters in the form of json or key-value pairs. 
-* To be fault tolerant, function can stop execution, retries with exponential backoff, or report error message to the LLM so it can better extract and format parameters.
+* Adapt the task and agent granularity.
+* Tasks can be executed in different ways (parallel, sequential, etc.), so test and iterate.
+* With the agent delegation parameter, an agent can delegate its work to another agent that is better suited to a particular task.
+* Try to add a QA agent to control and review task results.
+* Tools can be defined at the agent level, so they apply to any task, or at the task level, so the tool applies only to that task. A task tool overrides agent tools.
+* Tools need to be versatile, fault tolerant, and implement caching. Versatile means the fuzzy input is well interpreted by the model, the relevant tools are called, and structured input parameters are extracted in the form of JSON or key-value pairs.
+* To be fault tolerant, a function can stop execution, retry with exponential backoff, or report an error message to the LLM so it can better extract and format parameters.
 * CrewAI offers a cross-agent caching mechanism. It is also compatible with LangChain tools.
-* Think as a manager: define the goal and what is the process to follow. What are the people I need to hire to get the job done. Use keyword and specific attributes for the role, agent needs to play.
+* Think like a manager: define the goal and the process to follow. Which people do I need to hire to get the job done? Use keywords and specific attributes for the role the agent needs to play.
 
 ### AutoGen
 
-[Microsoft AutoGen](https://microsoft.github.io/autogen/) is a multi-agent conversation framework to help developers build LLM workflows. The first abstraction is a ConversableAgent
+[Microsoft AutoGen](https://microsoft.github.io/autogen/) is a multi-agent conversation framework that helps developers build LLM workflows. The first abstraction is a ConversableAgent.
 
 ### OpenSSA
 
-[Small Specialist Agents for Problem-Solving](https://github.com/aitomatic/openssa) 
+[Small Specialist Agents for Problem-Solving](https://github.com/aitomatic/openssa)
 
 ## Framework Comparison
 
 | Framework | Best For | Multi-Agent | Streaming | Learning Curve |
 |-----------|----------|-------------|-----------|----------------|
 | Agno      | Stateful, Team, Workflow, Agent, integration, MCP | Yes | Yes | Low. By far the best |
-| Paperclip | | | | |  
+| Paperclip | | | | |
 | LangGraph | Stateful workflows, cycles | Yes (subgraphs) | Yes | Medium |
 | CrewAI | Role-based collaboration | Yes (crews) | Limited | Low |
 | Pydantic AI | Type-safe agents | No | Yes | Low |
@@ -680,7 +687,7 @@ See code examples in [the techno/crew-ai folder](https://github.com/jbcodeforce/
 
 ## References
 
-* [LLM Powered Autonomous Agents - Lilian Wang](https://lilianweng.github.io/posts/2023-06-23-agent/)
+* [LLM Powered Autonomous Agents - Lilian Weng](https://lilianweng.github.io/posts/2023-06-23-agent/)
 * [Prompt engineering with external APIs](https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/#external-apis)
 * [Agno Agents documentation](https://docs.agno.com/agents/overview)
 * [Crew-ai tutorial on deeplearning.ai](https://learn.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai)

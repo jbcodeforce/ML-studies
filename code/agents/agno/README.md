@@ -1,6 +1,6 @@
 ---
 title: Agno personal studies
-Updated: 10/08/q/2026
+Updated: 12/01/2026
 ---
 
 # Agno personal studies
@@ -18,9 +18,11 @@ For local, start an oMLX server: [start_oLMX.sh](./start_omlx.sh). Verify with:
 curl -s http://127.0.0.1:7999/v1/models -H "Authorization: Bearer local-key" | jq .
 #
 curl -s http://169.254.130.185:7999/v1/models -H "Authorization: Bearer local-key" | jq .
+# M3
+curl -s http://10.0.0.148:7999/v1/models -H "Authorization: Bearer local-key" | jq .
 ```
 
-Set environment variables in an .env file, and reference this file with ML_ENV_FILE.
+Set environment variables in an `.env` file, and reference this file with ML_ENV_FILE.
 
 ```sh
 # Under project folder
@@ -37,20 +39,29 @@ EMBEDDER_MODEL=bge-small-en-v1.5-8bit
 EMBEDDER_BASE_URL=http://10.0.0.148:7999/v1
 ```
 
-The config.py prepare environment variables and can be reused for all omlx demos.
+The config.py prepares environment variables and can be reused for all omlx demos.
 
-The agent in `first_mlx_agent_with_tool` uses an OpenAI-compatible API, pointing to oMLX server on LAN as set in env variables.
+### First example
+The agent in `_00_quickstart/first_mlx_agent_with_tool` uses an OpenAI-compatible API, pointing to oMLX server on LAN as set in env variables.
 
 ```bash
 cd code
 uv run python -m agents.agno._00_quickstart.first_mlx_agent_with_tool
-# Alternate start agent os
+```
+
+### First AgentOS app
+
+```sh
 uv run -m  agents.agno._00_quickstart.first_agent_os
 ```
 
 If the agent_os run, on http://localhost:7777, use [os.agno.com](https://os.agno.com) to add a new connection to the local agent, then use chat to interact with the agent.
 
-## Cursor + local oMLX (Codestral on :7999)
+Some troubleshouting
+* Open a new browser tab and navigate directly to http://localhost:7777/config. If this fails to load, your AgentOS process is either not running or bound to a different port
+* Modern browsers block public HTTPS websites like os.agno.com from making requests to localhost by default. your enterprise may also block such configuration.
+
+## VScode / Cursor + local oMLX (Codestral on :7999)
 
 | Setting | Value |
 |---------|--------|
@@ -59,7 +70,22 @@ If the agent_os run, on http://localhost:7777, use [os.agno.com](https://os.agno
 | Model id (from `GET /v1/models`) | `Codestral-22B-v0.1-4bit` |
 | Admin UI | http://127.0.0.1:7999/admin |
 
-### Configuration
+### Vscode
+
+To use oMLX directly [inside VS Code's](https://github.com/mikedoise/oMLX-Copilot-Chat) native Copilot Chat panel and Agent mode, install the dedicated bridge extension. 
+
+Open your VS Code settings.json, using Shift-Cmd-P, and search for oMLX...
+
+```json
+{
+  "omlx.baseUrl": "http://10.0.0.148:7999/v1",
+  "omlx.enableToolCalling": true,
+  "omlx.maxInputTokensOverride": 65536
+}
+```
+
+
+### Cursor Configuration
 
 - **User settings**: `cursor.openai.baseUrl` → `http://127.0.0.1:7999/v1` in `~/Library/Application Support/Cursor/User/settings.json`
 - **Cursor state DB**: `openAIBaseUrl`, `cursorAuth/openAIKey`, and custom model names

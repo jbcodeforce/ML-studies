@@ -6,7 +6,7 @@ This workflow searches for the latest AI news and summarizes the key points.
 """
 import asyncio
 from textwrap import dedent
-from typing import AsyncIterator
+from collections.abc import AsyncIterator
 from agno.db.sqlite import SqliteDb
 
 from agno.workflow import Workflow

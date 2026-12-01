@@ -329,6 +329,7 @@ See [RAG](./genAI/rag.md) for comprehensive coverage:
 |----------|--------------|
 | OpenAI | [openai.md](./genAI/openai.md) |
 | Anthropic Claude | [anthropic.md](./genAI/anthropic.md) |
+| Local inferrence with oMLX | [OMLX](./genAI/agentic.md/#omlx-server) |
 | Mistral | [mistral.md](./genAI/mistral.md) |
 | Cohere | [cohere.md](./genAI/cohere.md) |
 
@@ -463,28 +464,6 @@ See the [main index](./index.md#books-and-other-sources) for a comprehensive lis
 - Dive into Deep Learning
 - Kaggle competitions
 - Papers with Code
-
----
-
-## Learning Path Recommendations
-
-### Beginner Path (2-3 months)
-
-1. Phase 0: Python basics, NumPy, Pandas
-2. Phase 1: Linear algebra essentials, probability basics
-3. Phase 2: Scikit-learn classifiers, regression basics
-
-### Intermediate Path (3-4 months)
-
-1. Phase 3: PyTorch fundamentals, neural networks
-2. Phase 3: CNNs and transfer learning
-3. Phase 4: LLM basics, prompt engineering
-
-### Advanced Path (3-4 months)
-
-1. Phase 4: RAG implementation, fine-tuning
-2. Phase 5: LangGraph agents
-3. Phase 5: Multi-agent systems, production deployment
 
 ---
 
