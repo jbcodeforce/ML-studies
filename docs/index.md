@@ -9,7 +9,7 @@ compiled: false
 
 # AI and Machine Learning Studies
 
-!!!+ info "Update"
+???+ info "Update"
     * Updated 12/2026: Add time series studies. Remove most of the langchain content.
     * Created 2017
 
@@ -22,7 +22,6 @@ This is becoming almost like a virtual book :smile:
   <figcaption>A Body of Knowledge about AI driven solutions</figcaption>
 </figure>
 
-This website contains articles, summaries, notebooks, and Python code to validate and play with most of the concepts addressed here.
 
 ## Multiple AI flavors
 
@@ -73,7 +72,7 @@ Data scientists perform three types of tasks:
 2. Running the machine learning model, tuning it, and assessing its quality.
 3. Communicating the results.
 
-With the adoption of Feature Store technologies, data scientists also prepare features for reusability and governance.
+With the adoption of Feature Store technologies, data scientists also prepare features for reusability and governance. 2026 sees also the adoption of data streaming architecture, with [the streamhouse](https://jbcodeforce.github.io/flink-studies/architecture/streamhouse/) which means data engineers may prepare silver and gold records in streamhouse, to better share their data analytics products.  
 
 ### Analytics
 
@@ -110,14 +109,16 @@ One of the classical approaches to run analytics on big data is the map-reduce a
 * The combine operation identifies `<key, value>` pairs with the same key and applies a combine function, which should have the associative and commutative properties.
 * The output of the map function is saved to local storage, then the `reduce` task pulls the records per key from local storage, sorts the values, and calls the last custom function: reduce.
 
+<figure markdown='span'>
 ![](./images/map-reduce-1.png){ width=900 }
+<figure>
 
 * The system architecture is based on shared-nothing, as opposed to shared file system or shared memory approaches.
 * Massive parallelism runs on thousands of computers, where jobs run for many hours. The failure rate of such jobs is high, so the algorithm should tolerate failures.
 * If the mean time between failures of a given server is 1 year, then with 10,000 servers we have a likelihood of around one failure per hour.
 * Distributed file systems handle very large files (TB and PB). Different implementations exist: Google FS or Hadoop DFS.
 
-Hadoop used to be the map-reduce platform; now [Apache Spark](https://spark.apache.org/) or [Apache Flink](https://flink.apache.org/) is used.
+Hadoop used to be the map-reduce platform; now [Apache Spark](https://spark.apache.org/) or [Apache Flink](https://flink.apache.org/) are commonly used as a replacement.
 
 Read my own [Spark studies](https://jbcodeforce.github.io/spark-studies/) and [Flink studies](https://jbcodeforce.github.io/flink-studies/).
 

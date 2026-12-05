@@ -5,9 +5,9 @@ Updated: 12/01/2026
 
 # Agno personal studies
 
-Agno agent experiments with local LLMs (Ollama, or oMLX). This readme references existing code in this folder, and how to test it. The [agno chapter summarizes](https://jbcodeforce.github.io/ML-studies/genAI/agno/) the studies.
+Agno agent experiments with local LLMs (oMLX). This readme references existing code in this folder, and how to test it. The [agno chapter summarizes](https://jbcodeforce.github.io/ML-studies/genAI/agno/) the different code approach. The [Agno workbook is the exhaustive sources](https://github.com/agno-agi/agno.git). There is a new [git repo with agents skill to develop agent based solution: agent-platform](https://github.com/agno-agi/agentos-render) 
 
-Upgrade to the [last agno SDK](https://www.agno.com/products/sdk) to get some new features. The folder structure tries to reflect agno/cookbook folder.
+As Agno is in heavy development upgrade to the [last agno SDK](https://www.agno.com/products/sdk). The folder structure tries to reflect agno/cookbook folder.
 
 ## oMLX agents
 
@@ -22,6 +22,7 @@ curl -s http://169.254.130.185:7999/v1/models -H "Authorization: Bearer local-ke
 curl -s http://10.0.0.148:7999/v1/models -H "Authorization: Bearer local-key" | jq .
 ```
 
+## Pre-requisites
 Set environment variables in an `.env` file, and reference this file with ML_ENV_FILE.
 
 ```sh
@@ -39,7 +40,7 @@ EMBEDDER_MODEL=bge-small-en-v1.5-8bit
 EMBEDDER_BASE_URL=http://10.0.0.148:7999/v1
 ```
 
-The config.py prepares environment variables and can be reused for all omlx demos.
+The [config.py](./config.py) prepares environment variables and can be reused for all omlx demos.
 
 ### First example
 The agent in `_00_quickstart/first_mlx_agent_with_tool` uses an OpenAI-compatible API, pointing to oMLX server on LAN as set in env variables.
@@ -49,7 +50,11 @@ cd code
 uv run python -m agents.agno._00_quickstart.first_mlx_agent_with_tool
 ```
 
+Then enter the query: `what is the current analysis for NVDIA?`
+
 ### First AgentOS app
+
+The previous app can be exposed with AgentOS
 
 ```sh
 uv run -m  agents.agno._00_quickstart.first_agent_os
@@ -57,41 +62,10 @@ uv run -m  agents.agno._00_quickstart.first_agent_os
 
 If the agent_os run, on http://localhost:7777, use [os.agno.com](https://os.agno.com) to add a new connection to the local agent, then use chat to interact with the agent.
 
-Some troubleshouting
+Some troubleshouting:
+
 * Open a new browser tab and navigate directly to http://localhost:7777/config. If this fails to load, your AgentOS process is either not running or bound to a different port
-* Modern browsers block public HTTPS websites like os.agno.com from making requests to localhost by default. your enterprise may also block such configuration.
-
-## VScode / Cursor + local oMLX (Codestral on :7999)
-
-| Setting | Value |
-|---------|--------|
-| oMLX base URL | `http://127.0.0.1:7999/v1` |
-| API key | `local-key` |
-| Model id (from `GET /v1/models`) | `Codestral-22B-v0.1-4bit` |
-| Admin UI | http://127.0.0.1:7999/admin |
-
-### Vscode
-
-To use oMLX directly [inside VS Code's](https://github.com/mikedoise/oMLX-Copilot-Chat) native Copilot Chat panel and Agent mode, install the dedicated bridge extension. 
-
-Open your VS Code settings.json, using Shift-Cmd-P, and search for oMLX...
-
-```json
-{
-  "omlx.baseUrl": "http://10.0.0.148:7999/v1",
-  "omlx.enableToolCalling": true,
-  "omlx.maxInputTokensOverride": 65536
-}
-```
-
-
-### Cursor Configuration
-
-- **User settings**: `cursor.openai.baseUrl` → `http://127.0.0.1:7999/v1` in `~/Library/Application Support/Cursor/User/settings.json`
-- **Cursor state DB**: `openAIBaseUrl`, `cursorAuth/openAIKey`, and custom model names
-- **MCP tools** in (`~/.cursor/mcp.json`) 
-
-After changes, **reload Cursor** (Developer: Reload Window).
+* Modern browsers block public HTTPS websites like os.agno.com from making requests to localhost by default. Your enterprise may also block such configuration.
 
 ### Navigate to Agno source and API inside VScode or Cursor
 
@@ -116,8 +90,6 @@ In **Cursor**: add `https://docs.agno.com/llms-full.txt` under Preferences → C
 | [`first_mlx_agent_with_tool.py`](./_00_quickstart/first_mlx_agent_with_tool.py) | Finance agent backed by an oMLX LLM via an OpenAI-compatible server. Demonstrates instructions, tools ( YFinance), SQLite session storage, structured output (`BaseModel`), streaming, and datetime context. It uses prompt based workflow | 10/2026 returns wrong results | 
 | [`first_agent_os.py`](./first_agent_os.py) | Exposes the finance agent through Agno AgentOS (FastAPI) so it can be used from [os.agno.com](https://os.agno.com/). Uses [`config.yaml`](./config.yaml) for quick prompts. |
 
-
-| [`ollama_agent_with_tool.py`](./ollama/ollama_agent_with_tool.py) | Same finance-agent pattern as above, using Ollama with native tool calling. Baseline for comparing Ollama vs MLX/oMLX tool support. | |
 | [`ollama_self_learning_agent_with_tool.py`](./ollama/ollama_self_learning_agent_with_tool.py) | Self-learning agent: saves insights to a knowledge base with human-in-the-loop confirmation before persisting learnings. Extends the Ollama finance agent with memory and knowledge patterns from the Agno cookbook. | |
 | [`ollama_knowledge.py`](./ollama_knowledge.py) | Agentic search over a Flink knowledge base (Chroma vector store + SqliteDb contents). Implements the [agent search over knowledge](https://github.com/agno-agi/agno/blob/main/cookbook/00_quickstart/agent_search_over_knowledge.py) cookbook pattern. |
 

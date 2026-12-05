@@ -1,6 +1,9 @@
 # Some summaries of important research papers
 
-## he AI Layoff Trap
+???- Info "Version"
+    12/2026 Creation
+    
+## "The AI Layoff Trap"
 In ["The AI Layoff Trap"](https://arxiv.org/pdf/2603.20617#:~:text=Page%201%20*%20The%20AI%20Layoff%20Trap.,loss%20it%20creates%20in%20the%20product%20market%3B) (2026), Brett Hemenway Falk and Gerry Tsoukalas argue that competitive market incentives trap rational companies in an automation "arms race" that erodes consumer demand, ultimately leaving both workers and business owners worse off.   
 
 ### The Core Mechanism (Demand Externality):

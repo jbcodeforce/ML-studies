@@ -1,4 +1,4 @@
-site_name: Machine Learning Studies 1.0.0 - Jerome Boyer
+site_name: Machine Learning Studies 1.0.1 - Jerome Boyer
 repo_url: https://github.com/jbcodeforce/ML-studies
 site_url: https://jbcodeforce.github.io/ML-studies
 copyright: Copyright &copy; 2017 - 2026 Jerome Boyer
@@ -9,70 +9,65 @@ nav:
     - Concepts: 
       - Core concepts: concepts/index.md
       - Math/Stats summary: concepts/maths.md
-      - Data scientist skill: concepts/skill.md
+      - Data scientist/AI skill: concepts/skill.md
       - Research papers: blogs/paper_summaries.md
     - Architecture:
       - Solution Design: architecture/sol-design.md
     - Data management:
       - Introduction: data/index.md
       - Feature Engineering: data/features.md
-    #- Methodology: methodology/index.md
-  - Machine Learning:
-    - Introduction: ml/index.md
-    - Classifier: ml/classifier.md
-    - Unsupervised Learning: ml/unsupervised.md
-    - Anomaly detection: anomaly.md
-    - Hybrid AI: neuro-symbolic/index.md
-    - Time-series forecasting: ml/time-series.md
-  - Deep Learning: 
-    - Introduction: ml/deep-learning.md
-    - NLP: ml/nlp.md
-    - Distributed Data Parallel: coding/ddp.md
-
-  - Generative AI: 
-    - Introduction: genAI/index.md
-    - Skill set: genAI/review.md
-    - Prompt Engineering: genAI/prompt-eng.md
-    - RAG: genAI/rag.md
-    - Agentic AI: genAI/agentic.md
-    - Agno: genAI/agno.md
-    - IBM Bob: genAI/ibm_bob.md
-    - Anthropic: genAI/anthropic.md
-    - OpenAI: genAI/openai.md
-    - MCP: genAI/mcp.md
-    - Mistral: genAI/mistral.md
-    - Cohere: genAI/cohere.md
-  
-  - Techno:
-    - Airflow: techno/airflow.md
-    - Claude: techno/claude/index.md
-    - Feature Store: techno/feature_store.md
-    - Kaggle: kaggle.md
-    - OpenSearch: techno/opensearch.md
-    - Python studies:  https://jbcodeforce.github.io/python-code/
-    - SageMaker: https://jbcodeforce.github.io/yarfba/ai-ml/sagemaker
-    - Spark studies: https://jbcodeforce.github.io/spark-studies/
-    - UI:
-      - Gradio: techno/gradio/index.md
-      - Streamlit: techno/streamlit.md
-      - NiceGUI: techno/nicegui.md
-    - GCP: techno/gcp/index.md
-    - WatsonX: techno/watsonx.md
-  - Coding:
-    - Coding getting started: coding/index.md
-    - Code by subject: https://github.com/jbcodeforce/ML-studies/blob/main/code/SUBJECTS.md
-    - Data Visualization: coding/visualization.md
-    - Haystack.ai: coding/haystack.md
-    - LangChain: coding/langchain.md
-    - LangGraph: coding/langgraph.md
-    - LlamaIndex: coding/llama-index.md
-    - Pandas: coding/pandas.md
-    - PyTorch: coding/pytorch.md
-    - Scikit-learn: coding/sklearn.md
-  - Solutions:
-    - Introduction: solutions/index.md
-    - Key AI startups: techno/players_to_look.md
-  - Home: https://jbcodeforce.github.io
+    - Machine Learning:
+      - Introduction: ml/index.md
+      - Classifier: ml/classifier.md
+      - Unsupervised Learning: ml/unsupervised.md
+      - Anomaly detection: anomaly.md
+      - Hybrid AI: neuro-symbolic/index.md
+      - Time-series forecasting: ml/time-series.md
+    - Deep Learning: 
+      - Introduction: ml/deep-learning.md
+      - NLP: ml/nlp.md
+      - Distributed Data Parallel: coding/ddp.md
+    - Generative AI: 
+      - Introduction: genAI/index.md
+      - Prompt Engineering: genAI/prompt-eng.md
+      - RAG: genAI/rag.md
+      - Agentic AI: genAI/agentic.md
+      - Agno: genAI/agno.md
+      - IBM Bob: genAI/ibm_bob.md
+      - OpenAI: genAI/openai.md
+      - MCP: genAI/mcp.md
+      - Mistral: genAI/mistral.md
+      - Cohere: genAI/cohere.md
+    - Techno:
+      - Airflow: techno/airflow.md
+      - Claude: techno/claude/index.md
+      - Feature Store: techno/feature_store.md
+      - Kaggle: kaggle.md
+      - OpenSearch: techno/opensearch.md
+      - Python studies:  https://jbcodeforce.github.io/python-code/
+      - SageMaker: https://jbcodeforce.github.io/yarfba/ai-ml/sagemaker
+      - Spark studies: https://jbcodeforce.github.io/spark-studies/
+      - UI:
+        - Gradio: techno/gradio/index.md
+        - Streamlit: techno/streamlit.md
+        - NiceGUI: techno/nicegui.md
+      - GCP: techno/gcp/index.md
+      - WatsonX: techno/watsonx.md
+    - Coding:
+      - Coding getting started: coding/index.md
+      - Code by subject: https://github.com/jbcodeforce/ML-studies/blob/main/code/SUBJECTS.md
+      - Data Visualization: coding/visualization.md
+      - Haystack.ai: coding/haystack.md
+      - LangChain: coding/langchain.md
+      - LangGraph: coding/langgraph.md
+      - LlamaIndex: coding/llama-index.md
+      - Pandas: coding/pandas.md
+      - PyTorch: coding/pytorch.md
+      - Scikit-learn: coding/sklearn.md
+    - Solutions:
+      - Introduction: solutions/index.md
+      - Key AI startups: techno/players_to_look.md
+    - Home: https://jbcodeforce.github.io
 
 theme: 
   name: material
@@ -94,10 +89,12 @@ theme:
       - navigation.tabs.sticky
       - navigation.tracking
       - navigation.sections
-      - navigation.expand
+      #- navigation.expand
       - navigation.top
       - navigation.footer
-extra_css: ["extra.css"]
+extra_css:
+  - stylesheets/landing.css
+  - stylesheets/extra.css
 plugins:
   - search:
       lang: en
@@ -115,6 +112,9 @@ markdown_extensions:
   - footnotes
   - tables
   - pymdownx.smartsymbols
+  - pymdownx.blocks.caption
+  - pymdownx.arithmatex:
+      generic: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -144,6 +144,7 @@ markdown_extensions:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 extra_javascript:
+  - javascripts/landing.js
   - javascripts/mathjax.js
   - https://unpkg.com
   - https://polyfill.io/v3/polyfill.min.js?features=es6

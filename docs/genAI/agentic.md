@@ -395,13 +395,19 @@ The Wiki pattern is designed for deep research. It allows an AI agent to build a
 * **Supervised autonomy**: the agent is the orchestrator of multiple sub-agents. The human instructs these orchestrators on how they need to behave.
 * **AI-native**: 1000+ agents running in parallel every day, driven by intent and triggered by human activities.
 
-### Claude Code
 
-[Anthropic's agentic coding tool](https://code.claude.com/docs/en/overview) is a specific, very efficient, agentic solution for software development. It runs in the terminal.
+### Anthropic notes
 
-#### How to write good CLAUDE.md or AGENTS.md
+Anthropic is the company behind of the Claude LLMs. Claude 3 Haiku, Sonnet, and Opus are the next generation of Claude models. The value propositions are safety, accuracy and security.
 
-* Be concise.
+**Important source of information:**
+
+* [https://console.anthropic.com](https://console.anthropic.com/dashboard) where we can do prompting.
+* [Claude.ai](https://claude.ai/) to chat with Claude.
+* [Anthropic cookbook](https://github.com/anthropics/anthropic-cookbook?tab=readme-ov-file#anthropic-cookbook)
+* [Anthropic Prompt Library](https://docs.anthropic.com/claude/prompt-library)
+
+
 
 ### Cursor and AI IDEs
 
@@ -433,13 +439,6 @@ To set up Cursor to use a local LLM:
 
     Once in Cursor, you can manually invoke the skill in your chat panel by typing a forward slash (`/`). When the command palette pops up, you will see your available skills and commands to trigger them.
 
-### [IBM's Bob IDE](https://www.ibm.com/products/bob)
-
-[See separate chapter.](./ibm_bob.md)
-
-### [Agno](https://www.agno.com/)
-
-Agno seems to be one of the best SDKs for developing agents. [See my code with oMLX as a local server](https://github.com/jbcodeforce/ML-studies/tree/main/code/agents/agno) and [the dedicated chapter](./agno.md).
 
 ### [Pi.dev](https://pi.dev/)
 
@@ -534,38 +533,20 @@ Also, a dense model reads the whole network, while an MoE model activates fewer 
     * A cluster tab should now be present. The Mac on the private network should be visible.
     * Pair the main host to the remote Mac. On the second Mac, click "Show code instead". It fails with: "The previous join is cancelled on this Mac, but the other Mac has not confirmed cleanup yet. Retry when it is reachable."
 
-### [LangChain Agent module](https://python.langchain.com/v0.1/docs/modules/agents/)
 
-The SDK was interesting in 2024, but it was too abstract, with unnecessary constructs.
-In agents, a language model is used as a reasoning engine to determine which actions to take and in which order.
+???- question "VScode / Cursor + local oMLX (Codestral on :7999)"
+    To use oMLX directly [inside VS Code's](https://github.com/mikedoise/oMLX-Copilot-Chat) native Copilot Chat panel and Agent mode, install the dedicated bridge extension. 
 
-In 2026, I am removing LangChain content from this repo.
+    Open your VS Code settings.json, using Shift-Cmd-P, and search for oMLX...
 
-[LangChain agents package API doc.](https://api.python.langchain.com/en/latest/_modules/langchain_core/agents.html)
+    ```json
+    {
+    "omlx.baseUrl": "http://10.0.0.148:7999/v1",
+    "omlx.enableToolCalling": true,
+    "omlx.maxInputTokensOverride": 65536
+    }
+    ```
 
-#### LangGraph
-
-[LangGraph](../coding/langgraph.md) is a library for building stateful, multi-actor applications with cycles. It supports the Router, State Machine, and Chain patterns effectively.
-
-Key features for agents:
-
-- **StateGraph**: Define nodes (agents) and edges (transitions) with conditional routing
-- **Checkpointing**: Persist state for human-in-the-loop and recovery
-- **Streaming**: Real-time token and event streaming
-- **Prebuilt agents**: `create_react_agent` for quick ReAct implementations
-
-```python
-from langgraph.graph import StateGraph, END
-from langgraph.prebuilt import ToolNode, tools_condition
-from langgraph.checkpoint.memory import MemorySaver
-
-workflow = StateGraph(State)
-workflow.add_node("agent", call_model)
-workflow.add_node("tools", ToolNode(tools))
-workflow.add_conditional_edges("agent", tools_condition)
-workflow.add_edge("tools", "agent")
-app = workflow.compile(checkpointer=MemorySaver())
-```
 
 ### OpenAI SDK
 
@@ -596,7 +577,7 @@ For agent implementations using OpenAI, see:
 
 ### Pydantic AI
 
-[Pydantic AI](../techno/pydantic.ai.md) is an agent framework by the Pydantic team, bringing a FastAPI-like developer experience to GenAI applications.
+[Pydantic AI](https://pydantic.ai) is an agent framework by the Pydantic team, bringing a FastAPI-like developer experience to GenAI applications.
 
 Key features:
 
@@ -663,27 +644,6 @@ See code examples in [the techno/crew-ai folder](https://github.com/jbcodeforce/
 
 [Small Specialist Agents for Problem-Solving](https://github.com/aitomatic/openssa)
 
-## Framework Comparison
-
-| Framework | Best For | Multi-Agent | Streaming | Learning Curve |
-|-----------|----------|-------------|-----------|----------------|
-| Agno      | Stateful, Team, Workflow, Agent, integration, MCP | Yes | Yes | Low. By far the best |
-| Paperclip | | | | |
-| LangGraph | Stateful workflows, cycles | Yes (subgraphs) | Yes | Medium |
-| CrewAI | Role-based collaboration | Yes (crews) | Limited | Low |
-| Pydantic AI | Type-safe agents | No | Yes | Low |
-| OpenAI SDK | Direct LLM control | Manual | Yes | Low |
-| AutoGen | Conversational agents | Yes | Yes | Medium |
-
-## Code Examples Summary
-
-| Category | Examples |
-|----------|----------|
-| **Agno** | [Agentic/agno folder](https://github.com/jbcodeforce/ML-studies/tree/main/code/agents/agno) |
-| **LangGraph** | [langgraph folder](https://github.com/jbcodeforce/ML-studies/tree/main/code/LLM/langchain/langgraph) |
-| **CrewAI** | [crew-ai folder](https://github.com/jbcodeforce/ML-studies/tree/main/techno/crew-ai) |
-| **OpenAI Agents** | [openai folder](https://github.com/jbcodeforce/ML-studies/tree/main/code/LLM/langchain/openai) |
-| **E2E Demos** | [e2e-demos folder](https://github.com/jbcodeforce/ML-studies/tree/main/e2e-demos) |
 
 ## References
 

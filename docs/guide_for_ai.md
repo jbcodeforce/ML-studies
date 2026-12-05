@@ -328,7 +328,6 @@ See [RAG](./genAI/rag.md) for comprehensive coverage:
 | Provider | Documentation |
 |----------|--------------|
 | OpenAI | [openai.md](./genAI/openai.md) |
-| Anthropic Claude | [anthropic.md](./genAI/anthropic.md) |
 | Local inferrence with oMLX | [OMLX](./genAI/agentic.md/#omlx-server) |
 | Mistral | [mistral.md](./genAI/mistral.md) |
 | Cohere | [cohere.md](./genAI/cohere.md) |
@@ -438,7 +437,7 @@ See [Agentic Use Cases](./genAI/agentic.md#use-cases) for examples:
 | Streamlit | [streamlit.md](./techno/streamlit.md) |
 | Gradio | [gradio/index.md](./techno/gradio/index.md) |
 | NiceGUI | [nicegui.md](./techno/nicegui.md) |
-| Taipy | [taipy/index.md](./techno/taipy/index.md) |
+
 
 ### Cloud and Infrastructure
 
@@ -455,8 +454,6 @@ See [Methodology](./methodology/index.md) for project planning approaches.
 ---
 
 ## Books and Resources
-
-See the [main index](./index.md#books-and-other-sources) for a comprehensive list of books and resources including:
 
 - Python Machine Learning - Sebastian Raschka
 - Collective Intelligence - Toby Segaran
