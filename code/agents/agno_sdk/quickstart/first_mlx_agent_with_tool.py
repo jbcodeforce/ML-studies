@@ -9,7 +9,6 @@ Agent demonstrates:
 * use of tools
 * use of SqliteDb to store context
 * use of BaseModel to define the structured output
-* use of stream=True to print the response in real time
 * use of add_datetime_to_context=True to add the datetime to the context
 * use of markdown=True to print the response in markdown format
 * use of OpenTelemetry tracing for tool call visibility
@@ -38,11 +37,10 @@ After the agent runs, traces are stored in `tmp/agents.db`. View them with:
 
 from agno.agent import Agent
 from agno.models.openai.like import OpenAILike
-from agno.tools import tool
 from agno.db.sqlite import SqliteDb
 from agno.tools.yfinance import YFinanceTools
 from pydantic import BaseModel, Field
-from typing import List, Optional
+import uuid
 from ..config import DEFAULT_LLM_BASE_URL, DEFAULT_LLM_MODEL, DEFAULT_LLM_TEMPERATURE, DEFAULT_LLM_API_KEY
 
 # Tracing
@@ -81,22 +79,15 @@ class StockAnalysis(BaseModel):
     company_name: str = Field(..., description="Full company name")
     current_price: float = Field(..., description="Current stock price in USD")
     market_cap: str = Field(..., description="Market cap (e.g., '3.2T' or '150B')")
-    pe_ratio: Optional[float] = Field(None, description="P/E ratio, if available")
+    pe_ratio: float | None = Field(None, description="P/E ratio, if available")
     week_52_high: float = Field(..., description="52-week high price")
     week_52_low: float = Field(..., description="52-week low price")
     summary: str = Field(..., description="One-line summary of the stock")
-    key_drivers: List[str] = Field(..., description="2-3 key growth drivers")
-    key_risks: List[str] = Field(..., description="2-3 key risks")
+    key_drivers: list[str] = Field(..., description="2-3 key growth drivers")
+    key_risks: list[str] = Field(..., description="2-3 key risks")
     recommendation: str = Field(
         ..., description="One of: Strong Buy, Buy, Hold, Sell, Strong Sell"
     )
-
-@tool
-def get_word_length(word: str) -> int:
-    """Return the length of a word. Use for testing tool use."""
-    return len(word)
-
-
 
 model = OpenAILike(
     id=DEFAULT_LLM_MODEL,
@@ -112,6 +103,10 @@ finance_agent = Agent(
     tools=[YFinanceTools(all=True)],
     db=agent_db,
     output_schema=StockAnalysis,
+    # With output_schema alone, the server forces JSON from token 1 so the model never
+    # calls tools and fills the schema with placeholders. parser_model lets the main
+    # model call tools freely, then a second LLM pass structures its answer.
+    parser_model=model,
     add_datetime_to_context=True,
     add_history_to_context=True,
     num_history_runs=5,
@@ -122,26 +117,23 @@ finance_agent = Agent(
 
 if __name__ == "__main__":
     # -- Tracing Setup --
+    # Needs: uv add openinference-instrumentation-agno (pulls opentelemetry too)
     try:
-        # Install: pip install opentelemetry-api opentelemetry-sdk openinference-instrumentation-agno
-        from agno.utils.log import log_debug
         setup_tracing(db=agent_db, batch_processing=False)
-        log_debug('Tracing enabled — YFinanceTools calls will be tracked')
-    except ImportError:
-        from agno.utils.log import log_debug
-        log_debug('Tracing disabled: OpenTelemetry not installed ' +\
-                  '(pip install opentelemetry-api opentelemetry-sdk openinference-instrumentation-agno)')
+        tracing_status = 'enabled — spans stored in ' + agent_db.db_file
+    except ImportError as exc:
+        tracing_status = f'DISABLED (missing package: {exc})'
     except Exception as exc:
-        from agno.utils.log import log_debug
-        log_debug(f'Tracing setup failed: {exc}')
+        tracing_status = f'DISABLED (setup failed: {exc})'
     # ---------------------------------
 
     print('\n'+"="*60+'\n')
     print(f"Chat for market financial analysis with {DEFAULT_LLM_MODEL} until entering an empty question")
     print(f"Base URL: {DEFAULT_LLM_BASE_URL}")
-    print('\n[Tracing: enabled — spans stored in ' + agent_db.db_file + ']\n')
+    print(f'\n[Tracing: {tracing_status}]\n')
     print('Example of question: why SPCX is low?')
     done = False
+    session_id = str(uuid.uuid4())
     agent = finance_agent
     while not done:
         print("Question >:")
@@ -149,7 +141,8 @@ if __name__ == "__main__":
         if not question or 'bye' in question:
             done = True
         else:
-            response = agent.run(question)
+            # use session id to avoid loading old info from tmp/agents.db
+            response = agent.run(question,  session_id=session_id)
             analysis: StockAnalysis = response.content
             print(analysis)
             print("\n\n")

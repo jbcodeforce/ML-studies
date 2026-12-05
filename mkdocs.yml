@@ -41,6 +41,7 @@ nav:
     - Techno:
       - Airflow: techno/airflow.md
       - Claude: techno/claude/index.md
+      - Pi.dev: techno/pi.md
       - Feature Store: techno/feature_store.md
       - Kaggle: kaggle.md
       - OpenSearch: techno/opensearch.md

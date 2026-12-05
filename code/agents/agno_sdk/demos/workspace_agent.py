@@ -15,14 +15,14 @@ from agno.db.sqlite import SqliteDb
 THIS_CODE_FOLDER = Path(__file__).resolve().parent
 
 if os.getenv("WORKSPACE_DIR"):
-    WORKSPACE_DIR=Path(os.getenv("WORKSPACE_DIR", "./workspace"))
+    _workspace_dir=Path(os.getenv("WORKSPACE_DIR", "./workspace"))
 else:
-    WORKSPACE_DIR = THIS_CODE_FOLDER / "workspace"
-WORKSPACE_DIR.mkdir(parents=True, exist_ok=True)
+    _workspace_dir = THIS_CODE_FOLDER / "workspace"
+_workspace_dir.mkdir(parents=True, exist_ok=True)
 
 
 def init_workspace():
-    (WORKSPACE_DIR / "README.md").write_text(
+    (_workspace_dir / "README.md").write_text(
         "# Agent workspace"
     )
 
@@ -36,18 +36,22 @@ def build_agent() -> Agent:
         temperature=DEFAULT_LLM_TEMPERATURE,
         api_key=DEFAULT_LLM_API_KEY,
     )
-    agent_db = SqliteDb(db_file=str(WORKSPACE_DIR / "agents.db"))
+    agent_db = SqliteDb(db_file=str(_workspace_dir / "agents.db"))
     agent = Agent(
         name="Agent",
         model=model,
+        db=agent_db,
         tools=[
                 Workspace(
-                    str(WORKSPACE_DIR),
+                    str(_workspace_dir),
                     allowed=Workspace.ALL_TOOLS,  # will run silently
                     confirm=[],
                     exclude_patterns=["agents.db"]
                 )
             ],
+        add_datetime_to_context=True,
+        add_history_to_context=True,
+        num_history_runs=5,
         markdown=True,
     )
     return agent
@@ -57,4 +61,4 @@ if __name__ == "__main__":
     init_workspace()
     agent = build_agent()
     agent.print_response("what are the files in workspace?")
-    print(f"\nWorkspace: {WORKSPACE_DIR}")
+    print(f"\nWorkspace: {_workspace_dir}")
