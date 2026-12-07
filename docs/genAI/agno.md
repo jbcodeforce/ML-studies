@@ -53,13 +53,11 @@ The [Agno cookbook quickstarts](https://github.com/agno-agi/agno.git) present th
 
 Agent needs [tools](https://docs.agno.com/tools/overview) to perform some more advanced actions on external systems. 
 
+* [`quickstart/first_mlx_agent_with_tool.py`](https://github.com/jbcodeforce/ML-studies/blob/main/code/agents/agno_sdk/quickstart/first_mlx_agent_with_tool.py) 
+
 ### Workspace
 
-Workspace gives an agent read/write/edit/search/shell access to a directory, 
-
-### File system
-
-
+[Workspace](https://docs.agno.com/context-providers/providers/workspace)gives an agent read/write/edit/search/shell access to a directory. [See dedmonstration code](https://github.com/jbcodeforce/ML-studies/blob/main/code/agents/agno_sdk/demos/workspace_agent.py)
 
 ## Development approach
 

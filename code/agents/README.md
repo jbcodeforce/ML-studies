@@ -2,7 +2,11 @@
 
 Agentic AI with Agno and old studies in LangGraph, as I do not like LG I will remove code once moved to agno.
 
-See [agentic chapter](https://jbcodeforce.github.io/ML-studies/genAI/agentic) and [agno summary](https://jbcodeforce.github.io/ML-studies/genAI/agno/).
+Agno agent experiments with local LLMs (oMLX). The [agno chapter summarizes](https://jbcodeforce.github.io/ML-studies/genAI/agno/) the different code approaches. The [Agno repository is the exhaustive source](https://github.com/agno-agi/agno.git). There is also a [git repo with agent skills to develop agent based solutions: agent-platform](https://github.com/agno-agi/agentos-render).
+
+As Agno is in heavy development, upgrade to the [latest agno SDK](https://www.agno.com/products/sdk). The folder structure tries to reflect the agno/cookbook folder.
+
+See  also the [agentic chapter](https://jbcodeforce.github.io/ML-studies/genAI/agentic).
 
 ## Environment
 
@@ -11,55 +15,6 @@ cd code && uv sync --extra agents
 # in code
 source .venv/bin/activate
 ```
-
-## Working examples
-
-**12/06/2026**
-
-* Financial stock analyst:  uv run python -m agno_sdk.quickstart.first_mlx_agent_with_tool
-    ```sh
-    what are the recommendations for SPCX?
-
-    ticker='SPCX' company_name='Space Exploration Technologies Corp. (SpaceX)' current_price=132.01 market_cap='~$1.79T' pe_ratio=48.0 week_52_high=225.64 week_52_low=104.83 summary='High-growth aerospace/connectivity/AI franchise trading well below its 52-week high with a very rich valuation.' key_drivers=['Starlink/connectivity and launch services growth — revenue growth ~161%, gross margin ~56.8%, EBITDA margin ~36.6%', 'Falcon 9/Heavy/Starship launch cadence and government/commercial payload demand', 'AI segment (Grok, X, compute) — new revenue stream, though unproven at scale'] key_risks=['Valuation: ~48x forward / ~574x trailing P/E with EPS of only $0.23; price is ~41% below the 52-week high and below both the 50-day ($144.78) and 200-day ($143.86) averages — momentum is negative', 'Execution risk on Starship and AI segment; high capital intensity and concentration in Elon Musk-led operations', "Analyst skew: 8 Strong Buy / 25 Buy / 6 Hold / 2 Sell / 0 Strong Sell (38 opinions) — consensus 'Buy,' but 2 sells and 6 holds signal caution"] recommendation='Hold'
-    ```
-
-    Example questions for the finance agent: `what is the current analysis for NVDIA?`, `Compare NVDA and AMD — which looks stronger?`, `What's Tesla's P/E ratio and how does it compare to the industry?`
-
-* Hackernews agent: 
-    ```sh
-    uv run python -m agno_sdk.demos.hackernews_agent
-    ```
-
-* Get database content: 
-    ```sh
-    uv run python -m agno_sdk.view_agent_db agno_sdk/tmp/agents.db traces
-    ```
-* Run an agent dedicated to search for a specific subject like Apache Flink (streams the response)
-    ```sh
-    uv run python -m agno_sdk.demos.flink_news_search
-    ```
-
-
-### Expose an agent with AgentOS
-
-The finance agent can be exposed with AgentOS:
-
-```sh
-uv run -m agno_sdk.quickstart.first_agent_os
-```
-
-[`config.yaml`](./agno_sdk/quickstart/config.yaml) defines the quick prompts. If the agent_os runs on http://localhost:7777, use [os.agno.com](https://os.agno.com) to add a new connection to the local agent, then use chat to interact with the agent.
-
-Some troubleshooting:
-
-* Open a new browser tab and navigate directly to http://localhost:7777/config. If this fails to load, your AgentOS process is either not running or bound to a different port.
-* Modern browsers block public HTTPS websites like os.agno.com from making requests to localhost by default. Your enterprise may also block such configuration.
-
-## Agno studies
-
-Agno agent experiments with local LLMs (oMLX). The [agno chapter summarizes](https://jbcodeforce.github.io/ML-studies/genAI/agno/) the different code approaches. The [Agno repository is the exhaustive source](https://github.com/agno-agi/agno.git). There is also a [git repo with agent skills to develop agent based solutions: agent-platform](https://github.com/agno-agi/agentos-render).
-
-As Agno is in heavy development, upgrade to the [latest agno SDK](https://www.agno.com/products/sdk). The folder structure tries to reflect the agno/cookbook folder.
 
 ### LLM server (oMLX) and configuration
 
@@ -95,7 +50,22 @@ EMBEDDER_BASE_URL=http://10.0.0.148:7999/v1
 
 [`agno_sdk/config.py`](./agno_sdk/config.py) prepares these variables and is reused by all the demos.
 
-### Lessons learned
+## Expose an agent with AgentOS
+
+The finance agent can be exposed with AgentOS:
+
+```sh
+uv run -m agno_sdk.quickstart.first_agent_os
+```
+
+[`config.yaml`](./agno_sdk/quickstart/config.yaml) defines the quick prompts. If the agent_os runs on http://localhost:7777, use [os.agno.com](https://os.agno.com) to add a new connection to the local agent, then use chat to interact with the agent.
+
+Some troubleshooting:
+
+* Open a new browser tab and navigate directly to http://localhost:7777/config. If this fails to load, your AgentOS process is either not running or bound to a different port.
+* Modern browsers block public HTTPS websites like os.agno.com from making requests to localhost by default. Your enterprise may also block such configuration.
+
+## Lessons learned
 
 * **Structured output with tools:** with `output_schema` alone, an MLX/oMLX server forces JSON from the first token, so the model never calls its tools and fills the schema with placeholders (`0.0`, `N/A`). Add `parser_model=model` so the main model calls tools freely and a second pass structures the answer. See [`first_mlx_agent_with_tool.py`](./agno_sdk/quickstart/first_mlx_agent_with_tool.py).
 * **Tracing:** `setup_tracing` needs `openinference-instrumentation-agno` (already in `pyproject.toml`). Traces and spans are stored in the agent's SqliteDb.
@@ -103,7 +73,7 @@ EMBEDDER_BASE_URL=http://10.0.0.148:7999/v1
 * **Database path:** `SqliteDb(db_file="tmp/agents.db")` is relative to the working directory, so running from `agents/` and from `agents/agno_sdk/` creates two different files.
 * **Inspect the database:** `uv run python -m agno_sdk.view_agent_db <db_file> [all|tables|sessions|traces|trace <id>] [-n N]`.
 
-### Navigate to Agno source and API inside VScode or Cursor
+## Navigate to Agno source and API inside VScode or Cursor
 
 To jump to agno source with **F12** (or Cmd+Click):
 
@@ -118,23 +88,50 @@ In **Cursor**: add `https://docs.agno.com/llms-full.txt` under Preferences → C
 
 ## List of studies and agents in `agno_sdk/`
 
+**12/06/2026**
+
+* **Financial stock analyst:**  uv run python -m agno_sdk.quickstart.first_mlx_agent_with_tool
+    ```sh
+    what are the recommendations for SPCX?
+
+    ticker='SPCX' company_name='Space Exploration Technologies Corp. (SpaceX)' current_price=132.01 market_cap='~$1.79T' pe_ratio=48.0 week_52_high=225.64 week_52_low=104.83 summary='High-growth aerospace/connectivity/AI franchise trading well below its 52-week high with a very rich valuation.' key_drivers=['Starlink/connectivity and launch services growth — revenue growth ~161%, gross margin ~56.8%, EBITDA margin ~36.6%', 'Falcon 9/Heavy/Starship launch cadence and government/commercial payload demand', 'AI segment (Grok, X, compute) — new revenue stream, though unproven at scale'] key_risks=['Valuation: ~48x forward / ~574x trailing P/E with EPS of only $0.23; price is ~41% below the 52-week high and below both the 50-day ($144.78) and 200-day ($143.86) averages — momentum is negative', 'Execution risk on Starship and AI segment; high capital intensity and concentration in Elon Musk-led operations', "Analyst skew: 8 Strong Buy / 25 Buy / 6 Hold / 2 Sell / 0 Strong Sell (38 opinions) — consensus 'Buy,' but 2 sells and 6 holds signal caution"] recommendation='Hold'
+    ```
+
+    Example questions for the finance agent: `what is the current analysis for NVDIA?`, `Compare NVDA and AMD — which looks stronger?`, `What's Tesla's P/E ratio and how does it compare to the industry?`
+
+* **Hackernews agent:** 
+    ```sh
+    uv run python -m agno_sdk.demos.hackernews_agent
+    ```
+
+* **Get agents.db database content:** 
+    ```sh
+    uv run python -m agno_sdk.view_agent_db agno_sdk/tmp/agents.db traces
+    ```
+* Run an agent dedicated to **search for a specific** subject like Apache Flink (streams the response)
+    ```sh
+    uv run python -m agno_sdk.demos.flink_news_search
+    ```
+
 ### Top-level scripts
 
-| Source | Intent |
-|--------|--------|
-| [`quickstart/first_mlx_agent_with_tool.py`](./agno_sdk/quickstart/first_mlx_agent_with_tool.py) | Finance agent backed by an oMLX LLM via an OpenAI-compatible server. Demonstrates instructions, tools (YFinance), SQLite session storage, structured output (`BaseModel` + `parser_model`), datetime context, and tracing. |
-| [`quickstart/first_agent_os.py`](./agno_sdk/quickstart/first_agent_os.py) | Exposes the finance agent through Agno AgentOS (FastAPI) so it can be used from [os.agno.com](https://os.agno.com/). |
-| [`demos/hackernews_agent.py`](./agno_sdk/demos/hackernews_agent.py) | Hacker News report agent, same structure as the finance agent (db, session, tracing). |
-| [`demos/flink_news_search.py`](./agno_sdk/demos/flink_news_search.py) | Apache Flink news search agent with web search tools and streamed response. |
-| [`demos/workspace_agent.py`](./agno_sdk/demos/workspace_agent.py) | Workspace tools to read/write/edit/search/shell in a local directory set by `WORKSPACE_DIR`. |
-| [`ollama/ollama_self_learning_agent_with_tool.py`](./agno_sdk/ollama/ollama_self_learning_agent_with_tool.py) | Self-learning agent: saves insights to a knowledge base with human-in-the-loop confirmation before persisting learnings. |
-| [`knowledge/omlx_adv_rag.py`](./agno_sdk/knowledge/omlx_adv_rag.py) | Agentic RAG over a Qdrant vector store (oMLX embedder, hybrid search, metadata filters), streamed answer. Implements the [agent search over knowledge](https://github.com/agno-agi/agno/blob/main/cookbook/00_quickstart/agent_search_over_knowledge.py) cookbook pattern. [`prepare_vs.py`](./agno_sdk/knowledge/prepare_vs.py) loads the documents from a manifest. See [`knowledge/README.md`](./agno_sdk/knowledge/README.md). |
-| [`omlx_paper_deep_researcher.py`](./agno_sdk/omlx_paper_deep_researcher.py) | Single-file deep researcher: reads a research paper, summarizes it, and proposes a learning path, on a local oMLX server (`:7999`). |
-| [`omlx_code_agent.py`](./agno_sdk/omlx_code_agent.py) | Simple Claude Code-style agent (files, git) on oMLX or `mlx_lm.server`. |
-| [`olmx_learning.py`](./agno_sdk/olmx_learning.py) | LearningMachine demo: oMLX/Codestral for chat, Ollama for background extraction of user profile and memories. Documents the split when local models lack reliable tool calling. |
-| [`qa_agent.py`](./agno_sdk/qa_agent.py) | Software quality-assurance agent: code analysis and test-run tools, SQLite memory and optional knowledge base. Unit tests are in [`tests/`](./agno_sdk/tests/). |
-| [`view_agent_db.py`](./agno_sdk/view_agent_db.py) | Reusable CLI to inspect the sessions, runs, traces and spans stored in any agent SqliteDb file. |
-| [`templates/base_agno.py`](./agno_sdk/templates/base_agno.py) | Starting template for a new agent. |
+| Source | Intent | Command |
+|--------|--------|---------|
+| [`quickstart/first_mlx_agent_with_tool.py`](./agno_sdk/quickstart/first_mlx_agent_with_tool.py) | Finance agent backed by an oMLX LLM via an OpenAI-compatible server. Demonstrates instructions, tools (YFinance), SQLite session storage, structured output (`BaseModel` + `parser_model`), datetime context, and tracing. | `uv run python -m agno_sdk.quickstart.first_mlx_agent_with_tool` |
+| [`quickstart/first_agent_os.py`](./agno_sdk/quickstart/first_agent_os.py) | Exposes the finance agent through Agno AgentOS (FastAPI) so it can be used from [os.agno.com](https://os.agno.com/). | `uv run python -m agno_sdk.quickstart.first_agent_os`|
+| [`demos/hackernews_agent.py`](./agno_sdk/demos/hackernews_agent.py) | Hacker News report agent, same structure as the finance agent (db, session, tracing). | `uv run python -m agno_sdk.demos.hackernews_agent` |
+| [`demos/flink_news_search.py`](./agno_sdk/demos/flink_news_search.py) | Apache Flink news search agent with web search tools and streamed response. | `uv run python -m agno_sdk.demos.flink_news_search` |
+| [`demos/workspace_agent.py`](./agno_sdk/demos/workspace_agent.py) | Workspace tools to read/write/edit/search/shell in a local directory set by `WORKSPACE_DIR`. |  `uv run python -m agno_sdk.demos.workspace_agent` |
+| [`demos/self_learning_finance_agent_with_tool.py`](./agno_sdk/demos/self_learning_finance_agent_with_tool.py) | Self-learning agent: saves insights to a knowledge base with human-in-the-loop confirmation before persisting learnings. |  `uv run python -m agno_sdk.demos.self_learning_finance_agent_with_tool` |
+
+
+| [`knowledge/omlx_adv_rag.py`](./agno_sdk/knowledge/omlx_adv_rag.py) | Agentic RAG over a Qdrant vector store (oMLX embedder, hybrid search, metadata filters), streamed answer. Implements the [agent search over knowledge](https://github.com/agno-agi/agno/blob/main/cookbook/00_quickstart/agent_search_over_knowledge.py) cookbook pattern. [`prepare_vs.py`](./agno_sdk/knowledge/prepare_vs.py) loads the documents from a manifest. See [`knowledge/README.md`](./agno_sdk/knowledge/README.md). |  |
+| [`omlx_paper_deep_researcher.py`](./agno_sdk/omlx_paper_deep_researcher.py) | Single-file deep researcher: reads a research paper, summarizes it, and proposes a learning path, on a local oMLX server (`:7999`). |  |
+| [`omlx_code_agent.py`](./agno_sdk/omlx_code_agent.py) | Simple Claude Code-style agent (files, git) on oMLX or `mlx_lm.server`. |  |
+| [`olmx_learning.py`](./agno_sdk/olmx_learning.py) | LearningMachine demo: oMLX/Codestral for chat, Ollama for background extraction of user profile and memories. Documents the split when local models lack reliable tool calling. |  |
+| [`qa_agent.py`](./agno_sdk/qa_agent.py) | Software quality-assurance agent: code analysis and test-run tools, SQLite memory and optional knowledge base. Unit tests are in [`tests/`](./agno_sdk/tests/). | |
+| [`view_agent_db.py`](./agno_sdk/view_agent_db.py) | Reusable CLI to inspect the sessions, runs, traces and spans stored in any agent SqliteDb file. | |
+| [`templates/base_agno.py`](./agno_sdk/templates/base_agno.py) | Starting template for a new agent. | |
 
 ### [`deep_researcher/`](./agno_sdk/deep_researcher/)
 
