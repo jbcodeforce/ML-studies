@@ -11,7 +11,7 @@ compiled: false
 
 [OpenSearch](https://opensearch.org/docs/latest/about/)  is a distributed search and analytics engine. 
 
-# Main concepts
+## Main concepts
 
 **Documents** are units that store information, and are stored in json format. An **index** is a collection of documents.
 

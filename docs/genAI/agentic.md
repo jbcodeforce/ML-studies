@@ -42,7 +42,7 @@ I believe AI agent applications at scale will be triggered not only by users, bu
 
 ## Agentic Frameworks
 
-There are some well-established Python libraries to build agents, like [Agno](https://www.agno.com/) (see [dedicated chapter](./agno.md)), AutoGen, LlamaIndex...
+There are some well-established Python libraries to build agents, like [Agno](https://www.agno.com/) (see [dedicated chapter](../coding/agno.md)), AutoGen, LlamaIndex...
 
 At the end of 2025, the OpenAI SDK is supported by many different LLM vendors, so using this lower-level API works fine.
 
@@ -440,9 +440,6 @@ To set up Cursor to use a local LLM:
     Once in Cursor, you can manually invoke the skill in your chat panel by typing a forward slash (`/`). When the command palette pops up, you will see your available skills and commands to trigger them.
 
 
-### [Pi.dev](https://pi.dev/)
-
-[See dedicated note](../techno/pi.md)
 
 ### oMLX server
 

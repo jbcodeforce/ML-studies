@@ -5,13 +5,13 @@ copyright: Copyright &copy; 2017 - 2026 Jerome Boyer
 nav:
   - About:
     - Introduction: index.md
-    - Guide for AI/ML: guide_for_ai.md
+
     - Concepts: 
+      - Guide for AI/ML: concepts/guide_for_ai.md
       - Core concepts: concepts/index.md
       - Math/Stats summary: concepts/maths.md
       - Data scientist/AI skill: concepts/skill.md
       - Research papers: blogs/paper_summaries.md
-    - Architecture:
       - Solution Design: architecture/sol-design.md
     - Data management:
       - Introduction: data/index.md
@@ -20,7 +20,7 @@ nav:
       - Introduction: ml/index.md
       - Classifier: ml/classifier.md
       - Unsupervised Learning: ml/unsupervised.md
-      - Anomaly detection: anomaly.md
+      - Anomaly detection: ml/anomaly.md
       - Hybrid AI: neuro-symbolic/index.md
       - Time-series forecasting: ml/time-series.md
     - Deep Learning: 
@@ -32,31 +32,24 @@ nav:
       - Prompt Engineering: genAI/prompt-eng.md
       - RAG: genAI/rag.md
       - Agentic AI: genAI/agentic.md
-      - Agno: genAI/agno.md
       - IBM Bob: genAI/ibm_bob.md
       - OpenAI: genAI/openai.md
       - MCP: genAI/mcp.md
-      - Mistral: genAI/mistral.md
-      - Cohere: genAI/cohere.md
     - Techno:
       - Airflow: techno/airflow.md
-      - Claude: techno/claude/index.md
-      - Pi.dev: techno/pi.md
+      - AI Harnesses: techno/harness/index.md
       - Feature Store: techno/feature_store.md
-      - Kaggle: kaggle.md
+      - Kaggle: techno/kaggle.md
       - OpenSearch: techno/opensearch.md
       - Python studies:  https://jbcodeforce.github.io/python-code/
-      - SageMaker: https://jbcodeforce.github.io/yarfba/ai-ml/sagemaker
       - Spark studies: https://jbcodeforce.github.io/spark-studies/
-      - UI:
-        - Gradio: techno/gradio/index.md
-        - Streamlit: techno/streamlit.md
-        - NiceGUI: techno/nicegui.md
+      - UI: techno/ui.md
       - GCP: techno/gcp/index.md
       - WatsonX: techno/watsonx.md
     - Coding:
       - Coding getting started: coding/index.md
       - Code by subject: https://github.com/jbcodeforce/ML-studies/blob/main/code/SUBJECTS.md
+      - Agno: coding/agno.md
       - Data Visualization: coding/visualization.md
       - Haystack.ai: coding/haystack.md
       - LangChain: coding/langchain.md

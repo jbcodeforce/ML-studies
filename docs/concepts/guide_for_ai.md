@@ -19,7 +19,7 @@ Build programming and tooling fundamentals required before entering AI/ML.
 
 ### 0.1 Python for AI/ML
 
-Python basics and essential data-science libraries. See the [coding environment setup](./coding/index.md) for local development configuration.
+Python basics and essential data-science libraries. See the [coding environment setup](../coding/index.md) for local development configuration.
 
 #### Environment Setup with uv
 
@@ -40,11 +40,11 @@ uv run python script.py
 
 | Library | Description | Documentation |
 |---------|-------------|--------------|
-| NumPy | Array computing and numerical operations | [coding/index.md#numpy](./coding/index.md#numpy) |
-| Pandas | Data manipulation and analysis | [pandas.md](./coding/pandas.md) |
-| Matplotlib | Data visualization | [visualization.md](./coding/visualization.md) |
-| Seaborn | Statistical graphics | [coding/index.md#seaborn](./coding/index.md#seaborn) |
-| PyTorch | Pytorch library | [coding/pytorch.md](./coding/pytorch.md)
+| NumPy | Array computing and numerical operations | [coding/index.md#numpy](../coding/index.md#numpy) |
+| Pandas | Data manipulation and analysis | [pandas.md](../coding/pandas.md) |
+| Matplotlib | Data visualization | [visualization.md](../coding/visualization.md) |
+| Seaborn | Statistical graphics | [coding/index.md#seaborn](../coding/index.md#seaborn) |
+| PyTorch | Pytorch library | [coding/pytorch.md](../coding/pytorch.md)
 
 **External Resources:**
 
@@ -85,7 +85,7 @@ Core concepts: Scalars, vectors, matrices, tensors; vector operations (dot produ
 
 ### 1.2 Probability and Statistics (ML Reasoning)
 
-See [Mathematical Foundations](./concepts/maths.md) for:
+See [Mathematical Foundations](./maths.md) for:
 
 - Probability basics and conditional probability
 - Bayes theorem (prior, likelihood, posterior)
@@ -104,7 +104,7 @@ See [Mathematical Foundations](./concepts/maths.md) for:
 
 ### 1.3 Calculus (Optimization and Learning)
 
-See [ML Concepts - Cost Function](./ml/index.md#cost-function) for:
+See [ML Concepts - Cost Function](../ml/index.md#cost-function) for:
 
 - Gradient and direction of steepest descent
 - Gradient descent algorithm
@@ -116,7 +116,7 @@ See [ML Concepts - Cost Function](./ml/index.md#cost-function) for:
 
 ### 1.4 Bias-Variance Tradeoff
 
-See [ML Concepts](./concepts/index.md) for detailed coverage of:
+See [ML Concepts](./index.md) for detailed coverage of:
 
 - Variance and model consistency
 - Bias and prediction accuracy
@@ -131,7 +131,7 @@ Learn classical ML using feature-based models and structured data.
 
 ### 2.1 Introduction to Machine Learning
 
-See [Machine Learning Overview](./ml/index.md) for:
+See [Machine Learning Overview](../ml/index.md) for:
 
 - ML vs AI vs Deep Learning
 - Supervised, unsupervised, reinforcement learning
@@ -140,7 +140,7 @@ See [Machine Learning Overview](./ml/index.md) for:
 
 ### 2.2 Data Understanding and Preprocessing
 
-See [Feature Engineering](./data/features.md) for:
+See [Feature Engineering](../data/features.md) for:
 
 - Handling missing values
 - Categorical encoding (ordinal, one-hot)
@@ -150,34 +150,34 @@ See [Feature Engineering](./data/features.md) for:
 
 ### 2.3 Supervised Learning - Regression
 
-See [ML Index - Regression](./ml/index.md#supervised-learning) for:
+See [ML Index - Regression](../ml/index.md#supervised-learning) for:
 
 - Linear, multiple, and polynomial regression
 - Hypothesis functions
 - Cost functions (MSE)
 - Gradient descent
 
-**Metrics:** MAE, MSE, RMSE, R-squared. See [Performance Metrics](./concepts/index.md#common-performance-metrics-used).
+**Metrics:** MAE, MSE, RMSE, R-squared. See [Performance Metrics](./index.md#common-performance-metrics-used).
 
 ### 2.4 Supervised Learning - Classification
 
-See [Classifiers](./ml/classifier.md) for detailed implementations:
+See [Classifiers](../ml/classifier.md) for detailed implementations:
 
 | Algorithm | Description | Code |
 |-----------|-------------|------|
 | Perceptron | Basic neural unit | [TestPerceptron.py](https://github.com/jbcodeforce/ML-studies/blob/main/code/perceptron/test_perceptron.py) |
 | Adaline | Adaptive Linear Neuron | [TestAdaline.py](https://github.com/jbcodeforce/ML-studies/blob/main/code/classification/test_adaline.py) |
-| Logistic Regression | Probability-based classification | [classifier.md#logistic-regression](./ml/classifier.md#logistic-regression) |
+| Logistic Regression | Probability-based classification | [classifier.md#logistic-regression](../ml/classifier.md#logistic-regression) |
 | SVM | Maximum margin classification | [SVM-IRIS.py](https://github.com/jbcodeforce/ML-studies/blob/main/code/classification/SVM-IRIS.py) |
 | Decision Trees | Rule-based learning | [DecisionTreeIRIS.py](https://github.com/jbcodeforce/ML-studies/blob/main/code/classification/DecisionTreeIRIS.py) |
-| Random Forest | Ensemble learning | [classifier.md#random-forests](./ml/classifier.md#combining-weak-to-strong-learners-via-random-forests) |
+| Random Forest | Ensemble learning | [classifier.md#random-forests](../ml/classifier.md#combining-weak-to-strong-learners-via-random-forests) |
 | KNN | Instance-based learning | [KNN Notebook](https://github.com/jbcodeforce/ML-studies/blob/main/code/classification/KNN.ipynb) |
 
 **Metrics:** Confusion matrix, accuracy, precision, recall, F1, ROC-AUC.
 
 ### 2.5 Unsupervised Learning
 
-See [Unsupervised Learning](./ml/unsupervised.md) for:
+See [Unsupervised Learning](../ml/unsupervised.md) for:
 
 - K-Means clustering
 - Cluster labels and distance features
@@ -185,7 +185,7 @@ See [Unsupervised Learning](./ml/unsupervised.md) for:
 
 ### 2.6 Model Selection and Validation
 
-See [ML System](./ml/index.md#ml-system) for:
+See [ML System](../ml/index.md#ml-system) for:
 
 - Train/validation/test split
 - Cross-validation (K-fold, LOOCV)
@@ -193,12 +193,12 @@ See [ML System](./ml/index.md#ml-system) for:
 
 ### 2.7 ML Libraries (Hands-On)
 
-See [Coding Index](./coding/index.md) for environment setup and:
+See [Coding Index](../coding/index.md) for environment setup and:
 
-- [NumPy basics](./coding/index.md#numpy)
-- [Pandas for data manipulation](./coding/pandas.md)
-- [Scikit-learn](./coding/sklearn.md)
-- [Visualization with Matplotlib](./coding/visualization.md)
+- [NumPy basics](../coding/index.md#numpy)
+- [Pandas for data manipulation](../coding/pandas.md)
+- [Scikit-learn](../coding/sklearn.md)
+- [Visualization with Matplotlib](../coding/visualization.md)
 
 **External Resources:**
 
@@ -213,7 +213,7 @@ Build and understand neural-network-based systems end-to-end.
 
 ### 3.1 Neural Network Fundamentals
 
-See [Deep Learning](./ml/deep-learning.md) for:
+See [Deep Learning](../ml/deep-learning.md) for:
 
 - Neuron structure and activation
 - Input, hidden, and output layers
@@ -222,7 +222,7 @@ See [Deep Learning](./ml/deep-learning.md) for:
 
 ### 3.2 PyTorch Framework
 
-See [PyTorch](./coding/pytorch.md) for comprehensive coverage:
+See [PyTorch](../coding/pytorch.md) for comprehensive coverage:
 
 - Tensors and GPU computation
 - Neural network modules (`torch.nn`)
@@ -237,7 +237,7 @@ See [PyTorch](./coding/pytorch.md) for comprehensive coverage:
 
 ### 3.3 Classification Neural Networks
 
-See [Classification Architecture](./ml/deep-learning.md#classification-neural-network-architecture) for:
+See [Classification Architecture](../ml/deep-learning.md#classification-neural-network-architecture) for:
 
 - Layer design and hyperparameters
 - Loss functions (Cross entropy, BCE)
@@ -245,7 +245,7 @@ See [Classification Architecture](./ml/deep-learning.md#classification-neural-ne
 
 ### 3.4 Convolutional Neural Networks (CNNs)
 
-See [CNN Section](./ml/deep-learning.md#convolutional-neural-network) for:
+See [CNN Section](../ml/deep-learning.md#convolutional-neural-network) for:
 
 - Convolution and pooling layers
 - Image processing architecture
@@ -258,7 +258,7 @@ See [CNN Section](./ml/deep-learning.md#convolutional-neural-network) for:
 
 ### 3.5 Transfer Learning
 
-See [Transfer Learning](./ml/deep-learning.md#transfer-learning) for:
+See [Transfer Learning](../ml/deep-learning.md#transfer-learning) for:
 
 - Pre-trained models usage
 - Fine-tuning strategies
@@ -280,7 +280,7 @@ Use transformer-based LLMs to build real-world AI applications.
 
 ### 4.1 Generative AI Foundations
 
-See [Generative AI Overview](./genAI/index.md) for:
+See [Generative AI Overview](../genAI/index.md) for:
 
 - Transformer architecture
 - Pre-training and fine-tuning
@@ -289,7 +289,7 @@ See [Generative AI Overview](./genAI/index.md) for:
 
 ### 4.2 LLM Fundamentals
 
-See [GenAI Concepts](./genAI/index.md#concepts) for:
+See [GenAI Concepts](../genAI/index.md#concepts) for:
 
 - Encoder-decoder architectures
 - Inference parameters (Temperature, Top-K, Top-P)
@@ -297,7 +297,7 @@ See [GenAI Concepts](./genAI/index.md#concepts) for:
 
 ### 4.3 Prompt Engineering
 
-See [Prompt Engineering](./genAI/prompt-eng.md) for:
+See [Prompt Engineering](../genAI/prompt-eng.md) for:
 
 - Zero-shot and few-shot prompting
 - Chain of Thought (CoT)
@@ -307,7 +307,7 @@ See [Prompt Engineering](./genAI/prompt-eng.md) for:
 
 ### 4.4 Embeddings and Vector Databases
 
-See [GenAI - Vector Database](./genAI/index.md#vector-database) and [NLP Embeddings](./ml/nlp.md#embedding) for:
+See [GenAI - Vector Database](../genAI/index.md#vector-database) and [NLP Embeddings](../ml/nlp.md#embedding) for:
 
 - Similarity search
 - ChromaDB, FAISS, OpenSearch
@@ -315,7 +315,7 @@ See [GenAI - Vector Database](./genAI/index.md#vector-database) and [NLP Embeddi
 
 ### 4.5 Retrieval-Augmented Generation (RAG)
 
-See [RAG](./genAI/rag.md) for comprehensive coverage:
+See [RAG](../genAI/rag.md) for comprehensive coverage:
 
 - RAG architecture (indexing, retrieval, generation)
 - Document pipelines and chunking
@@ -327,18 +327,18 @@ See [RAG](./genAI/rag.md) for comprehensive coverage:
 
 | Provider | Documentation |
 |----------|--------------|
-| OpenAI | [openai.md](./genAI/openai.md) |
-| Local inferrence with oMLX | [OMLX](./genAI/agentic.md/#omlx-server) |
-| Mistral | [mistral.md](./genAI/mistral.md) |
-| Cohere | [cohere.md](./genAI/cohere.md) |
+| OpenAI | [openai.md](../genAI/openai.md) |
+| Local inferrence with oMLX | [OMLX](../genAI/agentic.md/#omlx-server) |
+| Mistral | [mistral.md](../techno/players_to_look.md/#mistral) |
+| Cohere | [cohere.md](../techno/players_to_look.md/#cohere-summary) |
 
 ### 4.7 LLM Development Frameworks
 
 | Framework | Documentation |
 |-----------|--------------|
-| LangChain | [langchain.md](./coding/langchain.md) |
-| LlamaIndex | [llama-index.md](./coding/llama-index.md) |
-| Haystack | [haystack.md](./coding/haystack.md) |
+| LangChain | [langchain.md](../coding/langchain.md) |
+| LlamaIndex | [llama-index.md](../coding/llama-index.md) |
+| Haystack | [haystack.md](../coding/haystack.md) |
 
 **External Resources:**
 
@@ -354,7 +354,7 @@ Design autonomous, goal-driven AI systems with tools, memory, orchestration, and
 
 ### 5.1 From LLMs to Agents
 
-See [Agentic AI](./genAI/agentic.md) for:
+See [Agentic AI](../genAI/agentic.md) for:
 
 - Agent reference architecture
 - Planning strategies (CoT, Tree of Thoughts, ReAct)
@@ -363,7 +363,7 @@ See [Agentic AI](./genAI/agentic.md) for:
 
 ### 5.2 Agent Design Patterns
 
-See [Agentic Guidelines](./genAI/agentic.md#guidelines) for:
+See [Agentic Guidelines](../genAI/agentic.md#guidelines) for:
 
 - Role definition and focus
 - Tool selection and management
@@ -372,7 +372,7 @@ See [Agentic Guidelines](./genAI/agentic.md#guidelines) for:
 
 ### 5.3 LangGraph for Agent Orchestration
 
-See [LangGraph](./coding/langgraph.md) for:
+See [LangGraph](../coding/langgraph.md) for:
 
 - Stateful multi-actor applications
 - Graph-based workflows
@@ -382,22 +382,22 @@ See [LangGraph](./coding/langgraph.md) for:
 
 **Key Patterns:**
 
-- [ReAct Implementation](./coding/langgraph.md#reasoning-and-acting-react-implementation)
-- [Adaptive RAG](./coding/langgraph.md#adaptive-rag)
-- [Human in the Loop](./coding/langgraph.md#human-in-the-loop)
+- [ReAct Implementation](../coding/langgraph.md#reasoning-and-acting-react-implementation)
+- [Adaptive RAG](../coding/langgraph.md#adaptive-rag)
+- [Human in the Loop](../coding/langgraph.md#human-in-the-loop)
 
 ### 5.4 Multi-Agent Frameworks
 
 | Framework | Description | Documentation |
 |-----------|-------------|--------------|
-| LangGraph | Graph-based orchestration | [langgraph.md](./coding/langgraph.md) |
-| CrewAI | Multi-agent collaboration | [agentic.md#crewai](./genAI/agentic.md#crewai) |
-| AutoGen | Conversable agents | [agentic.md#autogen](./genAI/agentic.md#autogen) |
-| OpenSSA | Small Specialist Agents | [agentic.md#openssa](./genAI/agentic.md#openssa) |
+| LangGraph | Graph-based orchestration | [langgraph.md](../coding/langgraph.md) |
+| CrewAI | Multi-agent collaboration | [agentic.md#crewai](../genAI/agentic.md#crewai) |
+| AutoGen | Conversable agents | [agentic.md#autogen](../genAI/agentic.md#autogen) |
+| OpenSSA | Small Specialist Agents | [agentic.md#openssa](../genAI/agentic.md#openssa) |
 
 ### 5.5 Model Context Protocol (MCP)
 
-See [MCP](./genAI/mcp.md) for:
+See [MCP](../genAI/mcp.md) for:
 
 - Standardized tool integration
 - Context management
@@ -405,7 +405,7 @@ See [MCP](./genAI/mcp.md) for:
 
 ### 5.6 Agent Use Cases
 
-See [Agentic Use Cases](./genAI/agentic.md#use-cases) for examples:
+See [Agentic Use Cases](../genAI/agentic.md#use-cases) for examples:
 
 - Research and writing agents
 - Customer support crews
@@ -430,26 +430,13 @@ See [Agentic Use Cases](./genAI/agentic.md#use-cases) for examples:
 
 ## Supporting Topics
 
-### UI Frameworks for AI Applications
-
-| Framework | Documentation |
-|-----------|--------------|
-| Streamlit | [streamlit.md](./techno/streamlit.md) |
-| Gradio | [gradio/index.md](./techno/gradio/index.md) |
-| NiceGUI | [nicegui.md](./techno/nicegui.md) |
-
-
 ### Cloud and Infrastructure
 
 | Platform | Documentation |
 |----------|--------------|
-| GCP | [gcp/index.md](./techno/gcp/index.md) |
-| Feature Stores | [feature_store.md](./techno/feature_store.md) |
-| Airflow | [airflow.md](./techno/airflow.md) |
-
-### Methodology
-
-See [Methodology](./methodology/index.md) for project planning approaches.
+| GCP | [gcp/index.md](../techno/gcp/index.md) |
+| Feature Stores | [feature_store.md](../techno/feature_store.md) |
+| Airflow | [airflow.md](../techno/airflow.md) |
 
 ---
 

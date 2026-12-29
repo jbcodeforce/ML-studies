@@ -48,7 +48,7 @@ The stakeholders interested in AI/ML are CTOs, CPOs, data scientists, and busine
 
 ## A Learning Roadmap
 
-To follow a [guided training roadmap, see this dedicated chapter](./guide_for_ai.md) or use the different top level menus.
+To follow a [guided training roadmap, see this dedicated chapter](./concepts/guide_for_ai.md) or use the different top level menus.
 
 ## Why Hybrid Cloud?
 

@@ -65,7 +65,7 @@ The five important categories are: 1/ Mathematics, 2/ Statistics, 3/ Python, 4/ 
 
 The goal of this section is to get a set of content to support deeper discussions around Gen AI, during chit-chat or interviews.
 
-See also the structured learning path in [Guide for AI](../guide_for_ai.md) (Phases 4–5 cover Gen AI and agentic systems).
+See also the structured learning path in [Guide for AI](./guide_for_ai.md) (Phases 4–5 cover Gen AI and agentic systems).
 
 ### 1. Explain LLM fundamentals
 
@@ -136,7 +136,7 @@ Walk through hands-on experiences leveraging models like GPT-3, Langchain, or Ve
 ???- code "Agentic project examples"
     | Example | Path | Purpose |
     | --- | --- | --- |
-    | Agno overview | [agno.md](../genAI/agno.md) | Agno SDK patterns and documentation |
+    | Agno overview | [agno.md](../coding/agno.md) | Agno SDK patterns and documentation |
     | Agno studies | [code/agents/agno/](https://github.com/jbcodeforce/ML-studies/tree/main/code/agents/agno/) | Agents with Ollama, tools, knowledge, workflows |
     | Deep researcher | [deep_researcher/](https://github.com/jbcodeforce/ML-studies/tree/main/code/agents/agno/deep_researcher/) | Multi-agent research workflow. See [README](https://github.com/jbcodeforce/ML-studies/tree/main/code/agents/agno/deep_researcher/README.md) |
     | LLM wiki agent | [llm-wiki/](https://github.com/jbcodeforce/ML-studies/tree/main/code/agents/agno/llm-wiki/) | RAG over a personal wiki with Agno |
@@ -152,7 +152,7 @@ Mention latest papers and innovations in few-shot learning, prompt tuning, chain
 * [Chain of Thought](../genAI/prompt-eng.md/#chain-of-thought) — intermediate reasoning steps; code in [test_bedrock_cot.py](https://github.com/jbcodeforce/ML-studies/tree/main/code/LLM/langchain/bedrock/test_bedrock_cot.py)
 * [Tree of Thoughts](../genAI/prompt-eng.md/#tree-of-thoughts) — search over reasoning paths
 * [Agentic AI](../genAI/agentic.md) — planning, memory, tools, multi-agent patterns
-* [Agno framework notes](../genAI/agno.md)
+* [Agno framework notes](../coding/agno.md)
 * [Model Context Protocol (MCP)](../genAI/mcp.md) — standardized tool integration for assistants
 
 ### 5. Dive into model architectures
@@ -194,7 +194,7 @@ Skills package reusable agent capabilities (prompts, tools, workflows) for AI co
     * Transition to running paired simulation trials where you evaluate agent trajectories *with* the skill versus a baseline *without* the skill. This is how you objectively measure skill checking if it genuinely improves efficiency, accuracy, and safety.
 
 [Anthropic's agentic Claude Code tool](https://code.claude.com/docs/en/overview) is a specific, very efficient, harness for software development. It runs in the terminal. It supports Skills, in `.claude/skills` folder.
-* [Claude Code plugins and skills](../techno/claude/index.md)
+* [Claude Code plugins and skills](../techno/harness/index.md/#claude-code)
 
 * ["Skills Are the New Apps– Now It’s Time for Skill OS" - Le Chen and co](https://www.preprints.org/manuscript/202602.1096)
 * [Agentic Continuous Evaluation of Skills (ACES) kevin C](https://openreview.net/forum?id=cf92xtZK47)
@@ -218,7 +218,6 @@ From tokenization to embeddings to deployment, showcase your ability to operatio
 
 * [OpenAI streaming and deployment](../genAI/openai.md) — API patterns for production
 * [Feature stores](../techno/feature_store.md) — Feast and FeatureForm for ML serving
-* [Methodology for AI projects](../methodology/index.md) — scoping, risk, and team skills
 
 ???- code "Production-oriented examples"
     | Example | Path | Purpose |

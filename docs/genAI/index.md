@@ -114,6 +114,29 @@ The [Huggingface LLM leader board](https://huggingface.co/spaces/HuggingFaceH4/o
 
 See this detailed article on [developing a LLM](https://medium.com/towards-artificial-intelligence/build-your-own-large-language-model-llm-from-scratch-using-pytorch-9e9945c24858) and this one on [fine tuning](https://medium.com/@tuanatran/fine-tuning-large-language-model-with-hugging-face-pytorch-adce80dce2ad).
 
+
+## Reference Architecture for LLM solution
+
+Developing and serving custom LLMs require a lot of work around managing infrastructure, data, models, pipelines, prompts, context windows, application states, observability, embeddings, storage mechanisms, caching and augmented generation. 
+
+### Application integration with LLM
+
+This section present a generic reference architecture as defined by [A16Z](https://a16z.com/emerging-architectures-for-llm-applications) for a LLM solution.  I extended their architecture with event streaming as a source of data and knowledge:
+
+![](./diagrams/llm-ra-1.drawio.png)
+
+1. **Data pipelines** are batch processing, which in the context of LLM, may combine unstructured documents with structured CSVs, Json, or SQL table content. This data processing may be done in a map-reduce platform, like Apache Spark, to perform the Extract Transform Load job. Most of existing pipelines land their output to Data Lake. But modern data pipelines may call directly a LLM to build embeddings and save them into a Vector Store. The flow looks like in the figure below, which is based on classical Retrieval Augmented Generation (RAG) process.
+
+    ![](./diagrams/rag.drawio.png)
+
+    RAG retrieves data from outside the language model (non-parametric) and augments the prompts by adding the relevant retrieved data in context.
+
+1. **Streaming** is where connection to event-driven architecture lands: a lot of business services / microservices are generating important events to be part of the future context of the end-user interaction with the application. Those events can be aggregated, and a similar pipeline can be done with streaming application, consuming events, and doing the embedding via LLM calls then push to Vector Store.
+1. **Embeddings** is the technique to create a numerical vector representation of each document chunks. To support embeddings creation, there are a set of open-source solutions, like the [Sentence Transformers library from Hugging Face](https://huggingface.co/sentence-transformers), or proprietary solutions using hosted APIs.
+1. **Vector Store**, persits vectors, a numerical representation of NL sentence, with indexing capability and similarity search function. Multiple solutions exist as Vector Store: [Faiss](https://faiss.ai/index.html), [ChromaDB](https://www.trychroma.com/), [AWS OpenSearch](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html), Redis, Kendra, OpenSearch Serverless, RDS for PostgreSQL, Aurora PostgreSQL, Pinecone.
+1. **Hosted LLM** is a model serving service with LLM accessed via API. 
+1. **Orchestrator** is the solution code, which connects all those components together. It may use session caching in distributed, cloud based environment, uses Vector Store to do silimarity semantic search, and exposes API to be used by a ChatBot or a Q&A user interface.
+
 ## Use cases
 
 We can group the Generative AI use cases in different categories:
@@ -304,7 +327,7 @@ The techniques to customize LLM applications from simplest to more complex are:
 | **AI21 Labs**	| AI21 Studio provides API access to Jurassic-2 large language models. Their models power text generation and comprehension features in thousands of live applications. AI21 is building state of the art language models with a focus on understanding meaning. |
 | **BARD** | AI chat service from Google - powered by the LaMDA model. Similar to ChatGPT. Evolved to Gemini|
 | **BLOOM**	| [BLOOM](https://huggingface.co/bigscience/bloom) is an auto regressive Large Language Model (LLM), trained to continue text from a prompt on vast amounts of text data using industrial-scale computational resources. As such, it is able to output coherent text in 46 languages and 13 programming languages that is hardly distinguishable from text written by humans. BLOOM can also be instructed to perform text tasks it hasn't been explicitly trained for, by casting them as text generation tasks. It is a popular open source instructor based model. Developers who want an open source alternative to GPT might look at this. |
-| **co:here** |	[Co:here](./cohere.md) platform can be used to generate or analyze text to do things like write copy, moderate content, classify data and extract information, all at a massive scale. |
+| **co:here** |	[Co:here](../techno/players_to_look.md/#cohere-summary) platform can be used to generate or analyze text to do things like write copy, moderate content, classify data and extract information, all at a massive scale. |
 | Model **compression** | Technique to reduce the size of the model in memory, it includes *quantization* (approximating a neural network by using smaller precision 8-bit integers instead of 32-bit floating point numbers) and *distillation* (transferring of knowledge from a larger teacher model to a smaller student model).|
 | **Data Distributed Training**	| A distributed training algorithm which can speed up ML training by distributing batches of data between forward and backward passes in a model. This can be very helpful when we have large datasets but does not solve the problem of not being able to fit a model on one machine |
 | **DeepSpeed** | DeepSpeed is an open source deep learning optimization library for PyTorch. The library is designed to reduce computing power and memory usage and to train large distributed models with better parallelism on existing computer hardware. DeepSpeed is optimized for low latency, high throughput training. It can be used to help both inference and training of large models which don't fit on a single GPU. |
@@ -433,10 +456,13 @@ It is possible to run LLama2 on local machine with [ollama](https://ollama.com/)
 * [Replicate](https://replicate.com/) to run, fine-tune open-source models, and expose them as APIs. They also lead [Cog](https://github.com/replicate/cog) an open-source tool for packaging machine learning models.
 * [Vercel](https://vercel.com/) serverless, hosting platform for web app and AI app. See a [langchain nextjs template](https://github.com/langchain-ai/langchain-nextjs-template/tree/main) to easily deploy to Vercel.
 
-### [Mistral - Mixture of Experts](https://mistral.ai/news/mixtral-of-experts/)
+### Mistral [Mixture of Experts](https://mistral.ai/news/mixtral-of-experts/)
 
-A french company who has developed the **Mixtral 8x7B** model, a high-quality sparse mixture of experts model (SMoE) with open weights.
+MoE combines multiple models to make predictions or decisions. Each expert specializes in a specific subset of the input space and provides its own prediction. The predictions of the experts are then combined, typically using a gating network, to produce the final output.
 
+It is useful when dealing with complex and diverse data, each expert extract different aspects or patterns in the data.
+
+MoE in language translation may use experts by language pairs
 
 ### [Google Gemini](https://gemini.google.com/)
 
@@ -456,16 +482,6 @@ Some useful articles:
 
 * [AWS- Quickly build high-accuracy Generative AI applications on enterprise data using Amazon Kendra, LangChain, and large language models.](https://aws.amazon.com/blogs/machine-learning/quickly-build-high-accuracy-generative-ai-applications-on-enterprise-data-using-amazon-kendra-langchain-and-large-language-models/)
 * [SageMaker my own personal study.](https://jbcodeforce.github.io/yarfba/ai-ml/sagemaker/).
-
-
-### Local inference and training
-
-#### Ollama
-
-#### vLLM
-
-#### shimmy
-
 
 ## Deeper dive
 

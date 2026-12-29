@@ -10,7 +10,7 @@ compiled: false
 # Deep learning
 
 !!!- info "Update"
-    Created 2021 - Updated 1/2026
+    Created 2021 - Updated 1/2026 - 12/2026
 
 Deep learning is a machine learning techniques which uses neural networks with more than one layer.
 
