@@ -28,15 +28,15 @@ Convolutional neural networks (CNNs) ([lenet_in_keras.ipynb](https://github.com/
 
 The value of the neuron 'j' in the next layer is computed by the classical logistic equation taking into account previous layer neurons (`a`) (from 1 to n (i being the index on the number of input)) and the weight of the connection (`a(i)` to `neuron(j)`):
 
-![](https://latex.codecogs.com/svg.latex?neuron(j)=\sigma (\sum_{i} \omega_{i} * a_{i} - bias)){ width=300 }
+![](https://latex.codecogs.com/svg.latex?neuron(j)=\sigma (\sum_{i} \omega_{i} * a_{i} - bias)){ width=400 }
 
-To get the activation between 0 and 1, it uses the [sigmoid function](../concepts/maths.md#sigmoid-function), the bias is a number to define when the neuron should be active.
+To get the activation between 0 and 1, it uses the [sigmoid function](../concepts/maths.md#sigmoid-function). The bias is a number to define when the neuron should be active or not.
 
 ![](./images/basic-math-neuron-net.png)
 
-Modern neural network does not use sigmoid function anymore but the [Rectifier Linear unit function](https://en.wikipedia.org/wiki/Rectifier_(neural_networks)).
+Modern neural network does not use sigmoid function anymore but the [Rectifier Linear Unit function (ReLU)](https://en.wikipedia.org/wiki/Rectifier_(neural_networks)).
 
-![](https://latex.codecogs.com/svg.image?ReLu(a)=max(0,a))
+![](https://latex.codecogs.com/svg.image?ReLu(a)=max(0,a)){ width=400 }
 
 Neural networks input and output can be an image, a series of numbers that could represent text, audio, or a time series...
 
@@ -59,7 +59,7 @@ It is possible to use different Activation functions,(or transfer functions), su
 
 ReLU activation function is popular in deep learning because the gradiant descend function needs to take the derivative of the activation function. With sigmoid function, the derivative quickly saturates to zero as it moves from zero, which is not the case for ReLU.
 
-The two most used Python frameworks for deep learning are [TensorFlow/Keras](https://www.tensorflow.org/) (Google) or [PyTorch](../coding/pytorch.md) (Facebook).
+The most used Python frameworks for deep learning are [TensorFlow/Keras](https://www.tensorflow.org/) (Google), [PyTorch](../coding/pytorch.md) (Facebook), [FastaI](https://docs.fast.ai/quick_start.html) for /university of Queensland.
 
 For hands-on introduction to these frameworks, see:
 
@@ -208,7 +208,13 @@ Data augmentation is applied only to training data, not validation or test sets.
 
 ## Computer Image
 
-Address how a computer sees, images.
+Address how a computer sees, images and be able to classify images or extract content from them, like text. 
+
+Here are some important 2026 library for image processing:
+
+* [ImageNet](https://en.wikipedia.org/wiki/ImageNet) is a image dataset with million of images annotated, with 20k categories.
+* [Timm](https://timm.fast.ai/)  deep-learning PyTorch library for computer vision, with over 300 different models, like resnet, densenet
+
 
 ### Convolutional Neural Network
 
