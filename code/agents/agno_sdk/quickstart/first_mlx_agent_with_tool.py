@@ -35,13 +35,26 @@ After the agent runs, traces are stored in `tmp/agents.db`. View them with:
         print(s.name, s.span_kind, s.status_code)
 """
 
+import sys
+import uuid
+from pathlib import Path
+
 from agno.agent import Agent
 from agno.models.openai.like import OpenAILike
 from agno.db.sqlite import SqliteDb
 from agno.tools.yfinance import YFinanceTools
 from pydantic import BaseModel, Field
-import uuid
-from ..config import DEFAULT_LLM_BASE_URL, DEFAULT_LLM_MODEL, DEFAULT_LLM_TEMPERATURE, DEFAULT_LLM_API_KEY
+
+try:
+    # Run as a module (from code/ or agents/):
+    #   uv run python -m agents.agno_sdk.quickstart.first_mlx_agent_with_tool
+    #   uv run python -m agno_sdk.quickstart.first_mlx_agent_with_tool
+    from ..config import DEFAULT_LLM_BASE_URL, DEFAULT_LLM_MODEL, DEFAULT_LLM_TEMPERATURE, DEFAULT_LLM_API_KEY
+except ImportError:
+    # Run as a bare script (e.g. uv run python agents/agno_sdk/quickstart/first_mlx_agent_with_tool.py):
+    # __package__ is None, so fall back to an absolute import via the agents/ dir.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from agno_sdk.config import DEFAULT_LLM_BASE_URL, DEFAULT_LLM_MODEL, DEFAULT_LLM_TEMPERATURE, DEFAULT_LLM_API_KEY
 
 # Tracing
 from agno.tracing import setup_tracing

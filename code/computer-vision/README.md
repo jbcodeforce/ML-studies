@@ -1,6 +1,6 @@
 # Computer Vision
 
-CNN and transfer learning with PyTorch.
+Deep learning examples, resnet, CNN and transfer learning with PyTorch and [fastai](https://pypi.org/project/fastai/)
 
 ## Scripts
 
@@ -13,7 +13,15 @@ CNN and transfer learning with PyTorch.
 
 ## Notebooks
 
-`computer_vision.ipynb`, `Keras-CNN.ipynb`, `mammogram-mass/` project notebooks
+| File | Description |
+| --- | --- |
+| `bird_forest.ipynb` | Using duckduckgo to get forest and bird images, and classify them using resnet and fastai skd |
+| `computer_vision.ipynb` |  Use torchvision Nist fashion dataset, and define a neural net with 3 layers, 10 hidden variables for 784 input. There are 10 classes of clothes. Use cross entropy for loss function. implement the training and testing loop with pytorch |
+| `Keras-CNN.ipynb`| |
+
+
+Project `mammogram-mass`
+
 
 ## Environment
 

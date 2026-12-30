@@ -1,5 +1,6 @@
 ---
-alwaysApply: true
+name: writing
+description: Guidelines for writing markdown content with a technical and concise style.
 ---
 
 # Markdown Writing Guidelines

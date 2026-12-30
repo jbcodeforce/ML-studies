@@ -34,3 +34,4 @@ techno/crew-ai/db/
 **/content.db/
 **/qdrant_data/
 **/.DS_Store
+**/bird_or_not/

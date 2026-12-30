@@ -6,8 +6,6 @@ readme = "README.md"
 requires-python = ">=3.11"
 
 dependencies = [
-    "jupyter>=1.0.0",
-    "ipykernel>=6.0.0",
     "numpy>=1.24.0",
     "pandas>=2.0.0",
     "matplotlib>=3.7.0",
@@ -19,6 +17,8 @@ dependencies = [
     "scikeras>=0.13.0",
     "torchmetrics>=1.9.0",
     "ucimlrepo>=0.0.7",
+    "fastai",
+    "ddgs>=9.16.3",
 ]
 
 [project.optional-dependencies]
@@ -26,6 +26,13 @@ deep-learning = [
     "tensorflow>=2.15.0",
     "keras>=3.0.0",
 ]
+
+jupyter = [
+ "jupyter>=1.0.0",
+  "ipykernel>=6.0.0",
+  "fastai"
+]
+
 
 spark = [
     "pyspark>=3.5.0",
@@ -40,5 +47,3 @@ pytorch = [
     "torchvision>=0.15.0",
 ]
 
-[tool.uv]
-dev-dependencies = []

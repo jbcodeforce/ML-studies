@@ -2,20 +2,18 @@
 name = "mlstudies-code"
 version = "0.1.0"
 description = "ML Studies code - classical ML, PyTorch, LLM, and agents"
-readme = "SUBJECTS.md"
+readme = "README.md"
 requires-python = ">=3.12,<3.14"
 dependencies = [
-    "agno>=3.1.8",
     "ddgs>=9.16.0",
     "fastapi>=0.142.2",
+        "rich>=15.0.0",
     "greenlet>=3.5.3",
-    "openai>=2.45.0",
-    "opentelemetry-api>=1.45.0",
-    "opentelemetry-sdk>=1.45.0",
+
+
     "python-multipart>=0.0.32",
     "sqlalchemy>=2.1.3",
     "uvicorn>=0.54.0",
-    "yfinance>=1.7.0",
     "nltk>=3.10.4",
     "brotlicffi>=1.2.1.0",
     "mkdocstrings>=1.0.8",
@@ -25,10 +23,23 @@ dependencies = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = [".","./agents/agno"]
-testpaths = ["tests"]
+pythonpath = ["../code","../code/agents/agno"]
+testpaths = ["../code/tests"]
 
 [project.optional-dependencies]
+agents = [
+    "agno>=3.1.8",
+    "chromadb>=1.5.9",
+    "arxiv>=4.0.1",
+    "google-genai>=2.26.0",
+    "pypdf>=6.19.0",
+    "openai>=2.45.0",
+    "opentelemetry-api>=1.45.0",
+    "opentelemetry-sdk>=1.45.0",
+    "yfinance>=1.7.0",
+    "openinference-instrumentation-agno>=1.2.6",
+]
+
 pytorch = [
     "torch>=2.14.1",
     "torchvision>=0.29.1",
@@ -50,23 +61,6 @@ kaggle = [
     "kaggle>=2.2.4",
     "xgboost>=3.4.1"
 ]
-
-
-agents = [
-    "agno>=3.1.8",
-    "chromadb>=1.5.9",
-    "arxiv>=4.0.1",
-    "ddgs>=9.16.0",
-    "fastapi>=0.142.2",
-    "google-genai>=2.26.0",
-    "pypdf>=6.19.0",
-    "rich>=15.0.0",
-    "sqlalchemy>=2.1.0",
-    "uvicorn>=0.54.0",
-    "yfinance>=1.7.0",
-]
-
-
 
 
 all = [

@@ -11,8 +11,8 @@ See  also the [agentic chapter](https://jbcodeforce.github.io/ML-studies/genAI/a
 ## Environment
 
 ```sh
-cd code && uv sync --extra agents
-# in code
+cd python && uv sync --extra agents
+# in python
 source .venv/bin/activate
 ```
 
@@ -24,8 +24,8 @@ For local, start an oMLX server with [start_omlx.sh](./start_omlx.sh). Verify wi
 
 ```bash
 curl -s http://127.0.0.1:7999/v1/models -H "Authorization: Bearer local-key" | jq .
-# M5 over thunderbolt
-curl -s http://169.254.130.185:7999/v1/models -H "Authorization: Bearer local-key" | jq .
+# M5 
+curl -s http://10.0.0.149:7999/v1/models -H "Authorization: Bearer local-key" | jq .
 # M3
 curl -s http://10.0.0.148:7999/v1/models -H "Authorization: Bearer local-key" | jq .
 ```

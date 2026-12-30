@@ -1,5 +1,10 @@
 # [Machine Learning Studies - Basics](https://jbcodeforce.github.io/ML-studies/)
 
+## Different virtual environments
+
+* [Jupyter notebook](./jupyter/README.md)
+* [Python Code](./python/README.md)
+
 ## Building this booklet locally
 
 The content of this repository is written with markdown files, packaged with [MkDocs](https://www.mkdocs.org/) and can be built into a book-readable format by MkDocs build processes.
@@ -8,15 +13,9 @@ The content of this repository is written with markdown files, packaged with [Mk
 1. Install Material plugin for mkdocs:  `pip install -r requirements.txt ` 
 2. `git clone https://github.com/jbcodeforce/ML-studies.git` _(or your forked repository if you plan to edit)_
 3. `cd ML-studies`
-4. `mkdocs serve`
-5. Go to `http://127.0.0.1:8000/` in your browser.
+4. `./run_mkdoc.sh`
+5. Go to `http://127.0.0.1:8006/` in your browser.
 
-### Building this booklet locally but with docker
-
-In some cases you might not want to alter your Python setup and rather go with a docker image instead. This requires docker is running locally on your computer though.
-
-* docker run --rm -it -p 8000:8000 -v ${PWD}:/docs squidfunk/mkdocs-material
-* Go to http://127.0.0.1:8000/ in your browser.
 
 ### Pushing the book to GitHub Pages
 
