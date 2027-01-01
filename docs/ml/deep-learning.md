@@ -20,11 +20,11 @@ A Neural Network is a programming approach, based on the biological inspired neu
 
 The basic structure of a neural network includes an input layer (called "feature vector"), where the data is fed into the model, hidden layers that perform the computational processing, and an output layer that generates the final result. (See YouTube video: ["Neural Network the ground up"](https://www.youtube.com/watch?v=aircAruvnKk)).
 
-A classical learning example of neural network usage, is to classify images, like the hand written digits of the NIST dataset ([shallow_net_demo.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/regression/neuralnetwork/shallow_net_demo.ipynb)). For deeper networks, see [Deep_net_keras.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/regression/neuralnetwork/Deep_net_keras.ipynb) and [intermediate_nn_keras_demo.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/regression/neuralnetwork/intermediate_nn_keras_demo.ipynb).
+A classical learning example of neural network usage, is to classify images, like the hand written digits of the NIST dataset ([shallow_net_demo.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/deep-learning/neuralnetwork/shallow_net_demo.ipynb)). For deeper networks, see [Deep_net_keras.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/deep-learning/neuralnetwork/Deep_net_keras.ipynb) and [intermediate_nn_keras_demo.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/deep-learning/neuralnetwork/intermediate_nn_keras_demo.ipynb).
 
 A simple neuron holds a function that returns a number between 0 and 1. For example in simple image classification, neuron may hold the grey value of a pixel of a 28x28 pixels image (784 neurons). The number is called **activation**. At the output layer, the number in the neuron represents the percent of one output being the expected response. Neurons are connected together and each connection is weighted.
 
-Convolutional neural networks (CNNs) ([lenet_in_keras.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/regression/neuralnetwork/lenet_in_keras.ipynb)) allows input size to change without retraining. For the grey digit classification, the CNN defines a neuron as a unique image pattern of 3x3. The output of the regression neural network is numeric, and the classification output is a class.
+Convolutional neural networks (CNNs) ([lenet_in_keras.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/deep-learning/neuralnetwork/lenet_in_keras.ipynb)) allows input size to change without retraining. For the grey digit classification, the CNN defines a neuron as a unique image pattern of 3x3. The output of the regression neural network is numeric, and the classification output is a class.
 
 The value of the neuron 'j' in the next layer is computed by the classical logistic equation taking into account previous layer neurons (`a`) (from 1 to n (i being the index on the number of input)) and the weight of the connection (`a(i)` to `neuron(j)`):
 
@@ -149,11 +149,11 @@ Regularization helps prevent overfitting by adding constraints to the model duri
 
 **L1 Regularization (Lasso)**: Adds the absolute value of weights to the loss function. Produces sparse models by driving some weights to zero.
 
-![](https://latex.codecogs.com/svg.latex?Loss_{L1}=Loss+\lambda\sum_{i}|w_i|)
+![](https://latex.codecogs.com/svg.latex?Loss_{L1}=Loss+\lambda\sum_{i}|w_i|){ width=300}
 
 **L2 Regularization (Ridge/Weight Decay)**: Adds the squared magnitude of weights to the loss function. Penalizes large weights without forcing them to zero.
 
-![](https://latex.codecogs.com/svg.latex?Loss_{L2}=Loss+\lambda\sum_{i}w_i^2)
+![](https://latex.codecogs.com/svg.latex?Loss_{L2}=Loss+\lambda\sum_{i}w_i^2){ width=300}
 
 In PyTorch, L2 regularization is implemented via the `weight_decay` parameter in optimizers:
 
@@ -254,15 +254,40 @@ Code examples for CNN implementations:
 - [tiny_vgg.py](https://github.com/jbcodeforce/ML-studies/tree/main/code/computer-vision/tiny_vgg.py) - TinyVGG architecture implementation
 - [computer_vision.ipynb](https://github.com/jbcodeforce/ML-studies/tree/main/code/computer-vision/computer_vision.ipynb) - Computer vision notebook walkthrough
 - [Keras-CNN.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/computer-vision/Keras-CNN.ipynb) - CNN with Keras for MNIST digit classification
-- [AlexnetJb.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/regression/neuralnetwork/AlexnetJb.ipynb) - AlexNet implementation
+- [AlexnetJb.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/deep-learning/neuralnetwork/AlexnetJb.ipynb) - AlexNet implementation
+- [bird_forest.ipynb](https://github.com/jbcodeforce/ML-studies/blob/main/code/computer-vision/bird_forest.ipynb) - User Resnet for bird and forest classification using Fastai sdk
 
 [MIT - Convolutional Neural Network presentation - video](https://www.youtube.com/watch?v=iaSUYvmCekI&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI&index=4)
+
+### ResNet
+
+[ResNet](https://www.datacamp.com/tutorial/resnet-architecture) stands for Residual Network. It's a very deep type of Convolutional Neural Network (CNN) made by Microsoft Research in 2015. It won the ImageNet competition and made it possible to train networks with 50, 100, even 150+ layers.
+
+With traditional neural network, increasing the number of layers do not improve performance, because training error goes up. This is called the *Degradation Problem*. One main reason is the Vanishing Gradient Problem. During backpropagation, the gradient gets multiplied layer-by-layer. After many layers, it becomes almost zero, so early layers stop learning.
+
+ResNet solves this with a simple trick: skip a layer. 
+
+Instead of forcing a block to learn the full output y from input x, we let it learn only the difference (the residual) F(x). `y = F(x) + x`. If the extra layers are not needed, the block can just learn `F(x) = 0`, and then `y = x`. So we can add layer easily.
+
+ResNet-50 is the most popular version. It has 50 layers.
+
+```python
+from torchvision import models
+
+# Load pretrained ResNet-50
+model = models.resnet50(weights=models.ResNet50_Weights.IMAGENET1K_V2)
+model.eval()
+```
+
+Each layer is bringing features of the source image.
 
 ## Transfer Learning
 
 Take an existing pre-trained model, and use it on our own data to fine tune the parameters. It helps to get better results with less data, and lesser cost and time. In Computer Vision, [Image Net](https://www.image-net.org) includes million of images on which models were trained. 
 
-[PyTorch has pre-trained models](https://pytorch.org/vision/stable/models.html), [Hugging Face](https://huggingface.co/models) too, [PyTorch Image Models - Timm](https://github.com/huggingface/pytorch-image-models) is a collection of image models, layers, utilities, optimizers, schedulers, data-loaders / augmentations, and reference training / validation scripts that can be reused. [Paper with code](https://paperswithcode.com/sota) is a collection of the latest state-of-the-art machine learning papers with code implementations attached to the article.
+[PyTorch has pre-trained models](https://pytorch.org/vision/stable/models.html), [fastai](https://docs.fast.ai/data/data.external.html#datasets), [Hugging Face](https://huggingface.co/models) too, [PyTorch Image Models - Timm](https://github.com/huggingface/pytorch-image-models) is a collection of image models, layers, utilities, optimizers, schedulers, data-loaders / augmentations, and reference training / validation scripts that can be reused. 
+
+[Paper with code](https://paperswithcode.com/sota) is a collection of the latest state-of-the-art machine learning papers with code implementations attached to the article.
 
 The custom data going into the model needs to be prepared in the same way as the original training data that went into the model: 
 
@@ -354,6 +379,7 @@ For a hands-on project applying deep learning concepts, see [DeepLearningProject
 * [Learn PyTorch for deep learning](https://www.learnpytorch.io/) - Zero to mastery course
 * [Horace He - Making Deep Learning Go Brrrr From First Principles](https://horace.io/brrr_intro.html)
 * [MIT - Convolutional Neural Network presentation - video](https://www.youtube.com/watch?v=iaSUYvmCekI&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI&index=4)
+* [Fastai and University of Queensland](https://course.fast.ai/)
 * [Jeff Heaton - Applications of Deep Neural Networks](https://github.com/jeffheaton/t81_558_deep_learning) - WashU course materials
 * [PyTorch documentation](https://pytorch.org/docs/stable/index.html)
 * [TensorFlow/Keras documentation](https://www.tensorflow.org/tutorials)
