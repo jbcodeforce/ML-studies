@@ -16,8 +16,7 @@ Google offers a set of managed services to develop ML models and use Generative 
 * [Vertex AI](https://cloud.google.com/vertex-ai?hl=en)
 * [Gemini LLM]() Prompt and test in Vertex AI with Gemini, using text, images, video, or code. Gemini is multimodal model, it accepts text, image, video, audio and document data as input and produces text output.
 * [Gemma](https://blog.google/technology/developers/google-gemma-2/), a family of lightweight, state-of-the-art open models from 9B or 27 billion parameters. Based on Gemini embeddings. Uses a 256 k tokenizers. It supports  text-to-text, decoder-only large language models, with open weights for both pre-trained variants and instruction-tuned variants. Should be able to run on small device. [Available on Hugging Face](https://huggingface.co/google/gemma-2-9b), [kaggle](https://www.kaggle.com/models/google/gemma).
-* [Search Generative Experience (Search lab)](https://search.google/ways-to-search/search-labs/)
-* [Google Cloud run]() Serverless platform to deploy any web app
+* [Google Cloud run](https://cloud.google.com/run) Serverless platform to deploy any web app
 * [Colab](https://colab.research.google.com/) A new notebook experience with enterprise-grade privacy and security.
 * [TPU](https://cloud.google.com/tpu?hl=en) designed ships specifically for matrix operations common in machine learning. Can be used in worker node of GKE.
 

@@ -210,9 +210,12 @@ Data augmentation is applied only to training data, not validation or test sets.
 
 Address how a computer sees, images and be able to classify images or extract content from them, like text. 
 
+In Computer Vision, [Image Net](https://en.wikipedia.org/wiki/ImageNet) includes million of images on which models were trained. 
+
+As a lot of things can be represented as image, image recognizer can work on other field of research, like sound detection, time series graphs, mouse movement anc click for fraud detection, 
+
 Here are some important 2026 library for image processing:
 
-* [ImageNet](https://en.wikipedia.org/wiki/ImageNet) is a image dataset with million of images annotated, with 20k categories.
 * [Timm](https://timm.fast.ai/)  deep-learning PyTorch library for computer vision, with over 300 different models, like resnet, densenet
 
 
@@ -283,7 +286,7 @@ Each layer is bringing features of the source image.
 
 ## Transfer Learning
 
-Take an existing pre-trained model, and use it on our own data to fine tune the parameters. It helps to get better results with less data, and lesser cost and time. In Computer Vision, [Image Net](https://www.image-net.org) includes million of images on which models were trained. 
+Take an existing pre-trained model, and use it on our own data to fine tune the parameters. It helps to get better results with less data, and lesser cost and time. 
 
 [PyTorch has pre-trained models](https://pytorch.org/vision/stable/models.html), [fastai](https://docs.fast.ai/data/data.external.html#datasets), [Hugging Face](https://huggingface.co/models) too, [PyTorch Image Models - Timm](https://github.com/huggingface/pytorch-image-models) is a collection of image models, layers, utilities, optimizers, schedulers, data-loaders / augmentations, and reference training / validation scripts that can be reused. 
 

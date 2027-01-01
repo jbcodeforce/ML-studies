@@ -46,16 +46,16 @@ Once done a sandbox project is created, we need to get the project ID using the 
 ![](./images/project-id.png)
 
 * Using [IAM](https://cloud.ibm.com/iam/), create an IBM API KEY with Manage (in top menu bar) > Access (IAM) > API keys.
-* Get the watsonx.ai endpoint URL to connect with (Fro dallas it should  be: https://us-south.ml.cloud.ibm.com). 
+* Get the watsonx.ai endpoint URL to connect with.
 
-* Start using the [ ibm-watsonx-ai library for python](https://ibm.github.io/watsonx-ai-python-sdk/). We can also use LangChain and LlamaIndex.
+* Start using the [ibm-watsonx-ai library for python](https://ibm.github.io/watsonx-ai-python-sdk/). We can also use LangChain and LlamaIndex.
 * With the [Python library](https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-python-lib.html?audience=wdp&context=wx), we can use an API key or an IAM token (with expiration time). For REST API using curl we need api key and IAM token. In python, once we pass the API key to the APIClient in the library, the client generates the IAM token and refreshes the token as needed.
 
 * Set as environment variables with URL, API KEY and PROJECT ID in a .env file
 
 ```properties
 IBM_WATSONX_APIKEY=Idx...
-IBM_WATSONX_URL=https://us-south.ml.cloud.ibm.com
+IBM_WATSONX_URL=
 IBM_WATSON_PROJECT_ID=0b73....
 ```
 
@@ -92,7 +92,7 @@ generated_response = model.generate(prompt=...)
 print(generated_response['results'][0]['generated_text'])
 ```
 
-For some Langchain sampe using Watson [see watson-machine-learning-samples - foundation_models](https://github.com/IBM/watson-machine-learning-samples/tree/main/cloud/code/python_sdk/deployments/foundation_models) or the  [LangChain Watsonx.ai documentation.](https://python.langchain.com/docs/integrations/llms/ibm_watsonx).
+For some Langchain sampe using Watson [see watson-machine-learning-samples - foundation_models](https://github.com/IBM/watson-machine-learning-samples/tree/main/cloud/code/python_sdk/deployments/foundation_models).
 
 * Get the list of current model for inference:
 
@@ -117,8 +117,6 @@ llm = WatsonxLLM(
 
 ## Prompt Lab
 
-* A shot represent prompt input and output, used to instruct the model on how to best respond to a query
-* Prompts are tokenized before being passed into a model, and foundation model usage costs are calculated based on the number of tokens
 * WatsonX.ai offers 3 sandbox in the Prompt Lab: chat, structured, freeform
 
 ![](./images/prompt-lab-struct.PNG)

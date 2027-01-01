@@ -205,7 +205,7 @@ Evaluating the performance of a RAG systems, brings its own challenges, speciall
 
 Looking at the results, we can have too many matches, or not match at all because of loss of important information within the document which is relevant to the search. The user may want to get the most recent information which may not be the most semantically similar.
 
-There are two new approaches to evaluate RAG, the Facts as a Function (FaaS) [Katranidis-Barany](https://arxiv.org/html/2403.03888v2) or [ARES (Automated Retrieval Augmented Generation Evaluation System)](https://arxiv.org/html). With FaaS, a fact is a callable function using json objects, used to improve the interpretability of the RAG evaluation.
+There are two new approaches to evaluate RAG, the Facts as a Function (FaaS) [Katranidis-Barany](https://arxiv.org/html/2403.03888v2) or [ARES (Automated Retrieval Augmented Generation Evaluation System)](https://arxiv.org/abs/2311.09476). With FaaS, a fact is a callable function using json objects, used to improve the interpretability of the RAG evaluation.
 
 ARES uses LLM to generate query-passage-answer triples and then fine-tuned LLM judges to assess the RAG. It leverages both human annotated data and LLM generated ones.
 

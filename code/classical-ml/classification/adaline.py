@@ -126,5 +126,3 @@ class AdalineStockaticGradiantDescent(object):
         else:
             self.updateWeights(X,y)
         return self
-if __name__ == "__main__":
-    pass

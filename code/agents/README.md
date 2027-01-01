@@ -88,7 +88,7 @@ In **Cursor**: add `https://docs.agno.com/llms-full.txt` under Preferences → C
 
 ## List of studies and agents in `agno_sdk/`
 
-**12/06/2026**
+**12/30/2026**
 
 * **Financial stock analyst:**  uv run python -m agno_sdk.quickstart.first_mlx_agent_with_tool
     ```sh
@@ -102,6 +102,10 @@ In **Cursor**: add `https://docs.agno.com/llms-full.txt` under Preferences → C
 * **Hackernews agent:** 
     ```sh
     uv run python -m agno_sdk.demos.hackernews_agent
+    ```
+* **active research**: a REPL to study a pasted text with a researching agent
+    ```sh
+    uv run python -m agno_sdk.demos.active_research
     ```
 
 * **Get agents.db database content:** 
@@ -123,7 +127,7 @@ In **Cursor**: add `https://docs.agno.com/llms-full.txt` under Preferences → C
 | [`demos/flink_news_search.py`](./agno_sdk/demos/flink_news_search.py) | Apache Flink news search agent with web search tools and streamed response. | `uv run python -m agno_sdk.demos.flink_news_search` |
 | [`demos/workspace_agent.py`](./agno_sdk/demos/workspace_agent.py) | Workspace tools to read/write/edit/search/shell in a local directory set by `WORKSPACE_DIR`. |  `uv run python -m agno_sdk.demos.workspace_agent` |
 | [`demos/self_learning_finance_agent_with_tool.py`](./agno_sdk/demos/self_learning_finance_agent_with_tool.py) | Self-learning agent: saves insights to a knowledge base with human-in-the-loop confirmation before persisting learnings. |  `uv run python -m agno_sdk.demos.self_learning_finance_agent_with_tool` |
-
+| [`adaptive_rag.py`](./agno_sdk/adaptive_rag.py) | router (vectorstore vs web search), per-document relevance grading, query rewrite + re-retrieval, and hallucination/answer grading with bounded retries. Retrieval via `Knowledge` over Chroma (`agent_domain_store/`), web search via `DuckDuckGoTools`. Unit tests in [`tests/test_adaptive_rag.py`](./agno_sdk/tests/test_adaptive_rag.py). | `uv run python -m agno_sdk.adaptive_rag --question "how does agent memory work?"` |
 
 | [`knowledge/omlx_adv_rag.py`](./agno_sdk/knowledge/omlx_adv_rag.py) | Agentic RAG over a Qdrant vector store (oMLX embedder, hybrid search, metadata filters), streamed answer. Implements the [agent search over knowledge](https://github.com/agno-agi/agno/blob/main/cookbook/00_quickstart/agent_search_over_knowledge.py) cookbook pattern. [`prepare_vs.py`](./agno_sdk/knowledge/prepare_vs.py) loads the documents from a manifest. See [`knowledge/README.md`](./agno_sdk/knowledge/README.md). |  |
 | [`omlx_paper_deep_researcher.py`](./agno_sdk/omlx_paper_deep_researcher.py) | Single-file deep researcher: reads a research paper, summarizes it, and proposes a learning path, on a local oMLX server (`:7999`). |  |

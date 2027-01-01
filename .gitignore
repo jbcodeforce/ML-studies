@@ -26,6 +26,7 @@ jupyter/.venv/
 **/.taipy/
 techno/crew-ai/db/
 **/agent_domain_store/
+code/agents/agno_sdk/demos/active_research/notes/
 **/agent_vstore
 **/taipy/user_data/
 **/export_env.sh

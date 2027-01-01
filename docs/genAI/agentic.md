@@ -408,39 +408,6 @@ Anthropic is the company behind of the Claude LLMs. Claude 3 Haiku, Sonnet, and 
 * [Anthropic Prompt Library](https://docs.anthropic.com/claude/prompt-library)
 
 
-
-### Cursor and AI IDEs
-
-[Cursor AI](https://cursor.com/features) is an amazing IDE with agent capabilities to develop software. I use it on a daily basis.
-
-To set up Cursor to use a local LLM:
-
-* Extend the context window of the downloaded model by creating a Modelfile
-    ```
-    FROM gemma4:26b
-    PARAMETER num_ctx 65536
-    # other values: 262544,  131272, 32768
-    ```
-* `ollama create gemma4-coding:latest -f Modelfile`
-* Start Ollama or oMLX.
-* Go to grok.com to get an auth token and a URL.
-* Go to Cursor > Settings > Cursor Settings > Models, and scroll down to find a link to create a custom model.
-* Enter the model name `qwen36-agent:latest`, and in the API Key section, select the OpenAI API, set a random key, and specify the Ollama URL: `http://address-of-grock/v1`
-
-???- question "How to use a Claude skill with Cursor?"
-    Agent skills require a SKILL.md file (which contains metadata and instructions) and live in a dedicated skills folder. To make a Claude skill available in your Cursor environment, place or symlink the skill directory into your repository's `.cursor/skills/` folder.
-    
-    ```sh
-    # Copy a Claude Code skill to your local Cursor workspace
-    cp -r ~/.claude/skills/your-skill-name .cursor/skills/
-    # OR create a symlink for automatic syncing
-    ln -s ~/.claude/skills/your-skill-name .cursor/skills/your-skill-name
-    ```
-
-    Once in Cursor, you can manually invoke the skill in your chat panel by typing a forward slash (`/`). When the command palette pops up, you will see your available skills and commands to trigger them.
-
-
-
 ### oMLX server
 
 [oMLX](https://github.com/jundot/omlx) optimizes local inference on Apple Silicon Macs. oMLX leverages native macOS architectures, continuous batching, and a two-tier KV cache (RAM/SSD) to drastically reduce time-to-first-token. Use the hot cache to speed up other agent requests. It is under continuous, heavy development, with new model support and performance improvements.
